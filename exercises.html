@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة التمارين — JMMY FIT</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#030303;--dark:#0A0A0A;--card:#0F0F0F;--card2:#141414;--card3:#1A1A1A;
+  --gold:#C9A84C;--gold-lt:#F2D060;--gold-dk:#7A5F20;
+  --gb:rgba(201,168,76,.12);--glow:rgba(201,168,76,.25);
+  --white:#F5F0E8;--muted:rgba(245,240,232,.48);--muted2:rgba(245,240,232,.18);
+  --border:rgba(245,240,232,.07);--gold-border:rgba(201,168,76,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:var(--black);color:var(--white);min-height:100vh}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* NAV */
+nav{
+  position:fixed;top:0;width:100%;z-index:100;
+  padding:16px 48px;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(3,3,3,.96);border-bottom:1px solid var(--gold-border);
+  backdrop-filter:blur(20px);
+}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:7px;color:var(--white);text-decoration:none}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:14px;align-items:center}
+.nav-link{font-size:12px;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.nav-link:hover{color:var(--gold)}
+.nav-dash{
+  font-size:12px;font-weight:700;color:var(--gold);
+  background:var(--gb);border:1px solid var(--gold-border);
+  padding:7px 18px;border-radius:2px;text-decoration:none;transition:all .3s;
+}
+.nav-dash:hover{background:var(--gold);color:var(--black)}
+
+/* HERO */
+.page-hero{
+  padding:100px 56px 56px;
+  background:var(--dark);
+  border-bottom:1px solid var(--gold-border);
+  position:relative;overflow:hidden;
+}
+.page-hero-wm{
+  position:absolute;font-family:'Bebas Neue',sans-serif;
+  font-size:200px;color:rgba(201,168,76,.02);letter-spacing:10px;
+  bottom:-20px;left:-10px;pointer-events:none;user-select:none;
+}
+.page-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px}
+.page-tag-line{width:28px;height:1px;background:var(--gold)}
+.page-tag-txt{font-size:10px;font-weight:700;letter-spacing:5px;color:var(--gold);text-transform:uppercase}
+.page-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(40px,6vw,72px);letter-spacing:3px;
+  line-height:.9;margin-bottom:12px;
+}
+.page-title span{
+  background:linear-gradient(120deg,var(--gold-lt),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.page-sub{font-size:14px;color:var(--muted);line-height:1.8}
+.hero-stats{display:flex;gap:32px;margin-top:28px}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--gold)}
+.hero-stat-lbl{font-size:11px;color:var(--muted);letter-spacing:1px}
+
+/* CONTENT */
+.content{padding:48px 56px}
+
+/* SEARCH + FILTER */
+.toolbar{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:16px;margin-bottom:32px;flex-wrap:wrap;
+}
+.search-wrap{
+  position:relative;flex:1;max-width:360px;
+}
+.search-wrap input{
+  width:100%;padding:12px 44px 12px 16px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:4px;color:var(--white);
+  font-family:'Cairo',sans-serif;font-size:13px;outline:none;
+  transition:border-color .3s;
+}
+.search-wrap input:focus{border-color:var(--gold-border)}
+.search-wrap input::placeholder{color:var(--muted2)}
+.search-icon{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  font-size:14px;color:var(--muted);pointer-events:none;
+}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{
+  padding:8px 18px;border-radius:2px;
+  background:var(--card);border:1px solid var(--border);
+  color:var(--muted);font-family:'Cairo',sans-serif;
+  font-size:12px;font-weight:600;cursor:pointer;transition:all .3s;
+  white-space:nowrap;
+}
+.filter-btn:hover{border-color:var(--gold-border);color:var(--white)}
+.filter-btn.active{background:var(--gold);border-color:var(--gold);color:var(--black)}
+
+/* DIFFICULTY BADGES */
+.diff-badge{
+  display:inline-block;font-size:9px;font-weight:700;
+  letter-spacing:1.5px;padding:3px 8px;border-radius:2px;text-transform:uppercase;
+}
+.diff-easy{background:rgba(34,197,94,.12);color:#86EFAC}
+.diff-med{background:rgba(234,179,8,.12);color:#FDE68A}
+.diff-hard{background:rgba(239,68,68,.12);color:#FCA5A5}
+
+/* GRID */
+.ex-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:16px;
+}
+.ex-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;overflow:hidden;
+  transition:all .35s;cursor:pointer;
+}
+.ex-card:hover{
+  border-color:var(--gold-border);
+  transform:translateY(-5px);
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+.ex-card-top{
+  height:140px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:52px;position:relative;
+  background:var(--card2);
+  border-bottom:1px solid var(--border);
+  transition:background .3s;
+}
+.ex-card:hover .ex-card-top{background:var(--card3)}
+.ex-card-muscle{
+  position:absolute;top:10px;right:10px;
+  background:var(--gold);color:var(--black);
+  font-size:9px;font-weight:800;letter-spacing:1.5px;
+  padding:3px 8px;border-radius:2px;
+}
+.ex-card-body{padding:18px}
+.ex-card-name{font-size:15px;font-weight:800;color:var(--white);margin-bottom:4px}
+.ex-card-name-ar{font-size:12px;color:var(--muted);margin-bottom:12px}
+.ex-card-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:12px;
+}
+.ex-card-sets{font-size:12px;color:var(--muted)}
+.ex-card-sets strong{color:var(--gold)}
+.ex-card-tips{
+  font-size:12px;color:var(--muted2);line-height:1.7;
+  border-top:1px solid var(--border);padding-top:12px;
+}
+
+/* MODAL */
+.ex-modal{
+  position:fixed;inset:0;z-index:9000;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.ex-modal.open{display:flex}
+.ex-overlay{position:absolute;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px)}
+.ex-box{
+  position:relative;z-index:1;background:var(--card2);
+  border:1px solid var(--gold-border);border-radius:12px;
+  width:100%;max-width:520px;max-height:88vh;overflow-y:auto;
+  box-shadow:0 40px 100px rgba(0,0,0,.7);
+  animation:slideUp .3s ease;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.ex-box-top{
+  height:200px;display:flex;align-items:center;justify-content:center;
+  font-size:80px;background:var(--card3);
+  border-radius:12px 12px 0 0;border-bottom:1px solid var(--gold-border);
+}
+.ex-box-body{padding:28px}
+.ex-close{
+  position:absolute;top:12px;left:12px;
+  width:30px;height:30px;border-radius:50%;
+  background:rgba(245,240,232,.05);border:none;
+  color:var(--muted);font-size:14px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;
+}
+.ex-close:hover{background:var(--gb);color:var(--gold)}
+.modal-name{font-size:22px;font-weight:800;color:var(--white);margin-bottom:4px}
+.modal-name-ar{font-size:14px;color:var(--gold);margin-bottom:20px}
+.modal-section{margin-bottom:18px}
+.modal-section-title{
+  font-size:10px;font-weight:700;letter-spacing:3px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:10px;
+}
+.modal-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.modal-tag{
+  font-size:11px;padding:4px 12px;border-radius:2px;
+  background:var(--card);border:1px solid var(--border);color:var(--muted);
+}
+.modal-steps{padding-right:16px}
+.modal-steps li{
+  font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:4px;
+}
+.sets-table{width:100%;border-collapse:collapse;margin-top:8px}
+.sets-table th{font-size:9px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;padding:8px 10px;text-align:right;border-bottom:1px solid var(--border)}
+.sets-table td{padding:10px 10px;font-size:13px;color:var(--white);border-bottom:1px solid rgba(255,255,255,.03)}
+
+/* Empty search */
+.empty-search{
+  text-align:center;padding:80px;grid-column:1/-1;
+  color:var(--muted);font-size:14px;
+}
+.empty-search span{display:block;font-size:40px;margin-bottom:14px}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:12px 16px}
+  .page-hero{padding:78px 16px 36px}
+  .content{padding:24px 16px}
+  .toolbar{flex-direction:column;align-items:stretch;gap:10px}
+  .search-wrap{max-width:100%}
+  .filters{overflow-x:auto;padding-bottom:4px;flex-wrap:nowrap}
+  .filter-btn{flex-shrink:0;padding:7px 14px;font-size:11px}
+  .ex-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .ex-card-top{height:110px;font-size:36px}
+  .ex-card-name{font-size:13px}
+  .ex-card-tips{font-size:11px}
+  .hero-stats{gap:18px}
+  .hero-stat-num{font-size:24px}
+}
+@media(max-width:420px){
+  .ex-grid{grid-template-columns:1fr 1fr}
+  .ex-card-top{height:90px;font-size:28px}
+  .ex-card-body{padding:12px}
+  .ex-card-name-ar{display:none}
+  .ex-card-meta{margin-bottom:6px}
+  .ex-card-tips{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">JMMY<span>.</span>FIT</a>
+  <div class="nav-links">
+    <a href="programs.html" class="nav-link">البرامج</a>
+    <a href="calculator.html" class="nav-link">الحاسبة</a>
+    <a href="dashboard.html" class="nav-dash">لوحة التحكم</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="page-hero-wm">EXERCISES</div>
+  <div class="page-tag"><div class="page-tag-line"></div><span class="page-tag-txt">مكتبة التمارين</span></div>
+  <h1 class="page-title">كل تمرين <span>تحتاجه</span></h1>
+  <p class="page-sub">مكتبة شاملة من التمارين مع طريقة الأداء الصحيحة والسيتات المثالية</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">60+</div><div class="hero-stat-lbl">تمرين</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">8</div><div class="hero-stat-lbl">مجموعة عضلية</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-lbl">مستويات</div></div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="ابحث عن تمرين..." oninput="filterExercises()">
+    </div>
+    <div class="filters" id="filterBtns">
+      <button class="filter-btn active" onclick="setFilter('all',this)">الكل</button>
+      <button class="filter-btn" onclick="setFilter('glutes',this)">جلوتس</button>
+      <button class="filter-btn" onclick="setFilter('legs',this)">أرجل</button>
+      <button class="filter-btn" onclick="setFilter('chest',this)">صدر</button>
+      <button class="filter-btn" onclick="setFilter('back',this)">ظهر</button>
+      <button class="filter-btn" onclick="setFilter('shoulders',this)">أكتاف</button>
+      <button class="filter-btn" onclick="setFilter('arms',this)">أذرع</button>
+      <button class="filter-btn" onclick="setFilter('core',this)">Core</button>
+      <button class="filter-btn" onclick="setFilter('cardio',this)">كارديو</button>
+    </div>
+  </div>
+
+  <div class="ex-grid" id="exGrid"></div>
+</div>
+
+<!-- EXERCISE MODAL -->
+<div class="ex-modal" id="exModal">
+  <div class="ex-overlay" onclick="closeExModal()"></div>
+  <div class="ex-box">
+    <button class="ex-close" onclick="closeExModal()">✕</button>
+    <div class="ex-box-top" id="modalEmoji"></div>
+    <div class="ex-box-body">
+      <div class="modal-name" id="modalName"></div>
+      <div class="modal-name-ar" id="modalNameAr"></div>
+      <div class="modal-tags" id="modalTags"></div>
+      <div class="modal-section">
+        <div class="modal-section-title">طريقة الأداء</div>
+        <ol class="modal-steps" id="modalSteps"></ol>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">السيتات والتكرارات المقترحة</div>
+        <table class="sets-table">
+          <thead><tr><th>الهدف</th><th>السيتات</th><th>التكرارات</th><th>الراحة</th></tr></thead>
+          <tbody id="modalSetsTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const EXERCISES = [
+  // GLUTES
+  {id:1,name:'Hip Thrust',nameAr:'هيب ثرست',muscle:'جلوتس',cat:'glutes',emoji:'🍑',diff:'med',
+   sets:'4×12-15',tips:'اضغطي الجلوتس في الأعلى',
+   steps:['جلسي بظهرك على البنش','ضعي الباربيل على الحوض','حافظي على الظهر مستوياً','ارفعي الحوض حتى يصبح موازياً للأرض','اضغطي الجلوتس في الأعلى لثانية واحدة'],
+   setsTable:[['حرق دهون','4','15-20','45 ث'],['بناء عضل','4','8-12','90 ث'],['قوة','5','5-8','3 د']]},
+  {id:2,name:'Sumo Deadlift',nameAr:'سومو ديدليفت',muscle:'جلوتس',cat:'glutes',emoji:'🏋️',diff:'hard',
+   sets:'4×8-12',tips:'فتحة أرجل واسعة لتفعيل الجلوتس أكثر',
+   steps:['قفي بأرجل أوسع من الكتفين','أصابع القدم للخارج ٤٥°','مسك الباربيل بين الأرجل','الظهر مستقيم والصدر للأمام','ادفعي بالكعب للأعلى مع إبقاء القضيب قريباً من الجسم'],
+   setsTable:[['حرق دهون','3','12-15','60 ث'],['بناء عضل','4','6-10','2 د'],['قوة','5','3-6','3 د']]},
+  {id:3,name:'Abductor Machine',nameAr:'ماكينة الأبدكتور',muscle:'جلوتس',cat:'glutes',emoji:'🦵',diff:'easy',
+   sets:'4×15-20',tips:'ركزي على الضغط في النهاية ولا تتسرعي',
+   steps:['اجلسي على الماكينة بشكل صحيح','أرجلك على الوسائد','افتحي الأرجل ببطء وتحكم','اضغطي في نقطة النهاية لثانيتين','أغلقي ببطء'],
+   setsTable:[['تشكيل','4','15-25','30 ث'],['بناء عضل','3','12-15','45 ث']]},
+  {id:4,name:'Romanian Deadlift',nameAr:'رومانيان ديدليفت',muscle:'جلوتس',cat:'glutes',emoji:'🔱',diff:'med',
+   sets:'4×10-12',tips:'ركزي على الشد في الهامسترينج والجلوتس',
+   steps:['وقفي بالدمبل أو الباربيل','اتكئي للأمام مع إبقاء الركبة شبه مستقيمة','أنزلي الوزن على طول الساقين','اشعري بالشد في الهامسترينج','ارجعي للوقوف مع ضغط الجلوتس'],
+   setsTable:[['حرق دهون','3','12-15','60 ث'],['بناء عضل','4','8-12','90 ث']]},
+
+  // LEGS
+  {id:5,name:'Back Squat',nameAr:'السكوات',muscle:'كوادز',cat:'legs',emoji:'⬇️',diff:'hard',
+   sets:'4×8-10',tips:'الركبة لا تتجاوز أصابع القدم',
+   steps:['الباربيل على الكتفين','قدماك بعرض الكتفين','اجلسي ببطء لزاوية ٩٠°','الظهر مستقيم طوال الوقت','ادفعي بالكعبين للأعلى'],
+   setsTable:[['حرق دهون','4','12-15','60 ث'],['بناء عضل','4','8-10','2 د'],['قوة','5','4-6','3 د']]},
+  {id:6,name:'Leg Press',nameAr:'ليج برس',muscle:'كوادز',cat:'legs',emoji:'🦾',diff:'easy',
+   sets:'4×12-15',tips:'لا تقفلي الركبة بالكامل في الأعلى',
+   steps:['اجلسي على الماكينة','ضعي القدمين في المنتصف','أنزلي ببطء حتى ٩٠°','ادفعي الوزن بالكعب والجزء الأوسط من القدم'],
+   setsTable:[['حرق دهون','4','15-20','45 ث'],['بناء عضل','4','10-12','90 ث']]},
+  {id:7,name:'Walking Lunges',nameAr:'ووكينج لانجز',muscle:'كوادز/جلوتس',cat:'legs',emoji:'🚶',diff:'med',
+   sets:'3×12 كل ساق',tips:'الركبة الخلفية تلمس الأرض تقريباً',
+   steps:['قفي باستقامة','خطوي للأمام بساق واحدة','اخفضي الركبة الخلفية نحو الأرض','زاوية ٩٠° في كلتا الركبتين','ادفعي بالقدم الأمامية وتقدمي للأمام'],
+   setsTable:[['تشكيل','3','12-16 لكل ساق','45 ث'],['بناء عضل','4','10 لكل ساق','60 ث']]},
+  {id:8,name:'Leg Curl',nameAr:'ليج كيرل',muscle:'هامسترينج',cat:'legs',emoji:'🔄',diff:'easy',
+   sets:'4×12-15',tips:'لا تعكسي حركة القدم في الأعلى',
+   steps:['استلقي على الماكينة','ضعي العقب على الوسادة','اثني الركبة ببطء حتى ٩٠°','ابقي الحوض ثابتاً','أرجعي ببطء'],
+   setsTable:[['تشكيل','4','15-20','30 ث'],['بناء عضل','4','10-12','60 ث']]},
+
+  // CHEST
+  {id:9,name:'Bench Press',nameAr:'بنش برس',muscle:'صدر',cat:'chest',emoji:'🏋️',diff:'hard',
+   sets:'4×8-10',tips:'الكوع يميل للخارج ٤٥° فقط',
+   steps:['استلقي على البنش المستوي','الباربيل على مستوى الصدر','الظهر له قوس طبيعي','أنزلي الباربيل للصدر ببطء','ادفعي للأعلى بشكل متفجر'],
+   setsTable:[['حرق دهون','3','12-15','60 ث'],['بناء عضل','4','6-10','2 د']]},
+  {id:10,name:'Incline DB Press',nameAr:'إنكلاين دمبل برس',muscle:'صدر علوي',cat:'chest',emoji:'📐',diff:'med',
+   sets:'4×10-12',tips:'زاوية البنش ٣٠-٤٥° للتركيز على الصدر العلوي',
+   steps:['ارفعي البنش لزاوية ٣٠-٤٥°','الدمبل على مستوى الكتف','ادفعي للأعلى وتجمعي الدمبلين في الأعلى','أنزلي ببطء'],
+   setsTable:[['تشكيل','3','12-15','45 ث'],['بناء عضل','4','8-12','90 ث']]},
+  {id:11,name:'Cable Fly',nameAr:'كيبل فلاي',muscle:'صدر',cat:'chest',emoji:'🦋',diff:'easy',
+   sets:'3×15',tips:'ابقي الكوع منحنياً قليلاً طوال الحركة',
+   steps:['قفي في وسط ماكينة الكيبل','اسحبي الكيبل للأمام ثم للأسفل','اشعري بالشد في الصدر في النهاية','أرجعي ببطء'],
+   setsTable:[['تشكيل','4','15-20','30 ث'],['بناء عضل','3','12-15','45 ث']]},
+
+  // BACK
+  {id:12,name:'Pull Down',nameAr:'لات بول داون',muscle:'ظهر',cat:'back',emoji:'⬇️',diff:'easy',
+   sets:'4×10-12',tips:'اسحبي حتى الذقن وليس تحته',
+   steps:['اجلسي على ماكينة اللات','مسك واسع أوسع من الكتفين','أميلي الجسم للخلف قليلاً','اسحبي الباربيل للصدر العلوي','ركزي على ضغط عضلة الظهر'],
+   setsTable:[['تشكيل','4','12-15','45 ث'],['بناء عضل','4','8-12','90 ث']]},
+  {id:13,name:'Seated Cable Row',nameAr:'سيتد روو',muscle:'ظهر وسط',cat:'back',emoji:'🏹',diff:'easy',
+   sets:'4×10-12',tips:'الظهر مستقيم لا تحنيه للخلف',
+   steps:['اجلسي على الماكينة','أرجلك مثنية قليلاً','اسحبي للسرة مع ضغط لوحي الكتف','أرجعي ببطء مع مد كامل'],
+   setsTable:[['تشكيل','3','15','30 ث'],['بناء عضل','4','8-12','90 ث']]},
+  {id:14,name:'Bent Over Row',nameAr:'بنت أوفر روو',muscle:'ظهر',cat:'back',emoji:'🏋️',diff:'hard',
+   sets:'4×8-10',tips:'الظهر موازٍ للأرض تقريباً',
+   steps:['انحني للأمام ٤٥-٦٠°','مسك الباربيل بعرض الكتفين','اسحبي للسرة','ضعي الكوع للخلف','أرجعي ببطء'],
+   setsTable:[['بناء عضل','4','8-10','2 د'],['قوة','5','5-7','3 د']]},
+
+  // SHOULDERS
+  {id:15,name:'Shoulder Press',nameAr:'شولدر برس',muscle:'أكتاف',cat:'shoulders',emoji:'🎯',diff:'med',
+   sets:'4×10-12',tips:'لا ترفعي الكتف أثناء الحركة',
+   steps:['اجلسي على بنش منتصب','الدمبل على مستوى الأذن','ادفعي للأعلى وتقاربي الدمبلين','أنزلي ببطء'],
+   setsTable:[['تشكيل','3','12-15','45 ث'],['بناء عضل','4','8-12','90 ث']]},
+  {id:16,name:'Lateral Raise',nameAr:'لاترال رايز',muscle:'أكتاف جانبية',cat:'shoulders',emoji:'🦅',diff:'easy',
+   sets:'4×15-20',tips:'رفع خفيف جانبي حتى مستوى الكتف فقط',
+   steps:['قفي بوضع مستقيم','الدمبل بجانبك','ارفعي ببطء للجانب حتى مستوى الكتف','ثانية توقف في الأعلى','أنزلي ببطء جداً'],
+   setsTable:[['تشكيل','4','15-25','30 ث'],['بناء عضل','4','12-15','45 ث']]},
+  {id:17,name:'Front Raise',nameAr:'فرونت رايز',muscle:'أكتاف أمامية',cat:'shoulders',emoji:'⬆️',diff:'easy',
+   sets:'3×12-15',tips:'لا ترفعي أكثر من مستوى الكتف',
+   steps:['قفي بوضع مستقيم','الدمبل أمامك','ارفعي للأمام بذراع مستقيمة','حتى مستوى الكتف','أنزلي ببطء'],
+   setsTable:[['تشكيل','3','12-15','30 ث']]},
+
+  // ARMS
+  {id:18,name:'Bicep Curl',nameAr:'بايسبس كيرل',muscle:'بايسبس',cat:'arms',emoji:'💪',diff:'easy',
+   sets:'3×12-15',tips:'الكوع ثابت لا يتحرك',
+   steps:['قفي مستقيمة','الدمبل بجانبك','اثني الكوع مع تدوير الرسغ','اصل للنهاية واضغطي العضلة','أنزلي ببطء جداً'],
+   setsTable:[['تشكيل','3','15-20','30 ث'],['بناء عضل','3','10-12','60 ث']]},
+  {id:19,name:'Tricep Pushdown',nameAr:'ترايسبس بوش داون',muscle:'ترايسبس',cat:'arms',emoji:'⬇️',diff:'easy',
+   sets:'3×12-15',tips:'الكوع ثابت بجانب الجسم',
+   steps:['قفي أمام الكيبل','مسك الحبل أو الباربيل','الكوع ثابت بجانب الجسم','اضغطي للأسفل حتى تستقيم الذراع','أرجعي ببطء'],
+   setsTable:[['تشكيل','4','15-20','30 ث'],['بناء عضل','3','10-12','45 ث']]},
+  {id:20,name:'Hammer Curl',nameAr:'هامر كيرل',muscle:'بايسبس/براكياليس',cat:'arms',emoji:'🔨',diff:'easy',
+   sets:'3×12',tips:'المسك محايد طول الوقت',
+   steps:['قفي بالدمبل بمسك محايد','اثني الكوع','ابقي الرسغ ثابتاً','أنزلي ببطء'],
+   setsTable:[['تشكيل','3','12-15','30 ث'],['بناء عضل','3','10-12','60 ث']]},
+
+  // CORE
+  {id:21,name:'Plank',nameAr:'البلانك',muscle:'Core',cat:'core',emoji:'🧱',diff:'med',
+   sets:'3×30-60 ث',tips:'الجسم خط مستقيم من الرأس للكعب',
+   steps:['استندي على الساعدين والأقدام','الجسم خط مستقيم','شدي البطن للداخل','لا تخفضي الحوض ولا ترفعيه','ابقي التنفس منتظماً'],
+   setsTable:[['مبتدئة','3','20-30 ث','30 ث'],['متوسط','3','45-60 ث','45 ث'],['متقدمة','4','60-90 ث','60 ث']]},
+  {id:22,name:'Crunches',nameAr:'كرانشز',muscle:'بطن',cat:'core',emoji:'🎯',diff:'easy',
+   sets:'4×20',tips:'اضغطي البطن وليس الرقبة',
+   steps:['استلقي على ظهرك','ركبتيك مثنيتان','يداك خلف الرأس برفق','ارفعي الكتفين من الأرض فقط','اضغطي البطن في الأعلى'],
+   setsTable:[['تشكيل','4','20-25','30 ث'],['قوة','3','15-20','45 ث']]},
+  {id:23,name:'Leg Raise',nameAr:'ليج رايز',muscle:'بطن سفلي',cat:'core',emoji:'🦵',diff:'med',
+   sets:'3×15',tips:'أنزلي الأرجل ببطء لتفعيل البطن السفلي',
+   steps:['استلقي على ظهرك','يداك بجانبك أو تحت الحوض','ارفعي الأرجل المستقيمة','حتى ٩٠°','أنزلي ببطء جداً'],
+   setsTable:[['مبتدئة','3','10-12','30 ث'],['متوسط','3','15','45 ث']]},
+
+  // CARDIO
+  {id:24,name:'Treadmill HIIT',nameAr:'تريدميل HIIT',muscle:'كارديو',cat:'cardio',emoji:'🏃',diff:'hard',
+   sets:'8 جولات',tips:'بروتوكول ٣٠ ث جري سريع / ٩٠ ث مشي',
+   steps:['سخني ٥ دقائق على سرعة متوسطة','ارفعي السرعة للسبرينت ٣٠ ث','اخفضي للمشي ٩٠ ث','كرري ٨ مرات','تبريد ٥ دقائق'],
+   setsTable:[['مبتدئة','6 جولات','20 ث سبرينت','120 ث'],['متوسط','8 جولات','30 ث سبرينت','90 ث'],['متقدمة','10 جولات','40 ث سبرينت','60 ث']]},
+  {id:25,name:'Jump Rope',nameAr:'الحبل',muscle:'كارديو',cat:'cardio',emoji:'🪢',diff:'med',
+   sets:'10 د',tips:'اوثبي بالأصابع وليس كامل القدم',
+   steps:['أمسكي طرفي الحبل','الوثب على أصابع القدم','ارتفاع صغير فقط','إيقاع منتظم','ابدأي ببطء وزيدي التدريجياً'],
+   setsTable:[['مبتدئة','5 د متواصلة','—','—'],['متوسط','10 د','—','—'],['متقدمة','15 د مع تباين','—','—']]},
+  {id:26,name:'Stairmaster',nameAr:'ستيرماستر',muscle:'كارديو/جلوتس',cat:'cardio',emoji:'🪜',diff:'med',
+   sets:'20-30 د',tips:'لا تتكئي على الحواجب لتفعيل الجلوتس',
+   steps:['اضبطي سرعة مناسبة','لا تتكئي على الحواجب','الظهر مستقيم','ادفعي بالكعب لتفعيل الجلوتس','تنفسي بانتظام'],
+   setsTable:[['مبتدئة','15 د','سرعة 5-6','—'],['متوسط','25 د','سرعة 7-8','—'],['متقدمة','35 د','سرعة 8-10','—']]},
+];
+
+let activeFilter='all';
+
+function setFilter(cat, btn){
+  activeFilter=cat;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  filterExercises();
+}
+
+function filterExercises(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  const grid=document.getElementById('exGrid');
+  grid.innerHTML='';
+  const filtered=EXERCISES.filter(ex=>{
+    const matchCat = activeFilter==='all' || ex.cat===activeFilter;
+    const matchQ   = !q || ex.name.toLowerCase().includes(q) || ex.nameAr.includes(q) || ex.muscle.includes(q);
+    return matchCat && matchQ;
+  });
+  if(!filtered.length){
+    grid.innerHTML='<div class="empty-search"><span>🔍</span>ما لقيت تمارين مطابقة</div>';
+    return;
+  }
+  filtered.forEach(ex=>{
+    const card=document.createElement('div');
+    card.className='ex-card';
+    card.onclick=()=>openExModal(ex);
+    const diffClass=ex.diff==='easy'?'diff-easy':ex.diff==='med'?'diff-med':'diff-hard';
+    const diffTxt=ex.diff==='easy'?'مبتدئ':ex.diff==='med'?'متوسط':'متقدم';
+    card.innerHTML=`
+      <div class="ex-card-top">
+        ${ex.emoji}
+        <span class="ex-card-muscle">${ex.muscle}</span>
+      </div>
+      <div class="ex-card-body">
+        <div class="ex-card-name">${ex.name}</div>
+        <div class="ex-card-name-ar">${ex.nameAr}</div>
+        <div class="ex-card-meta">
+          <span class="ex-card-sets">السيتات: <strong>${ex.sets}</strong></span>
+          <span class="diff-badge ${diffClass}">${diffTxt}</span>
+        </div>
+        <div class="ex-card-tips">💡 ${ex.tips}</div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function openExModal(ex){
+  document.getElementById('modalEmoji').textContent=ex.emoji;
+  document.getElementById('modalName').textContent=ex.name;
+  document.getElementById('modalNameAr').textContent=ex.nameAr;
+  const diffClass=ex.diff==='easy'?'diff-easy':ex.diff==='med'?'diff-med':'diff-hard';
+  const diffTxt=ex.diff==='easy'?'مبتدئ':ex.diff==='med'?'متوسط':'متقدم';
+  document.getElementById('modalTags').innerHTML=`
+    <span class="modal-tag">💪 ${ex.muscle}</span>
+    <span class="diff-badge ${diffClass}">${diffTxt}</span>
+    <span class="modal-tag">📊 ${ex.sets}</span>`;
+  document.getElementById('modalSteps').innerHTML=ex.steps.map(s=>`<li>${s}</li>`).join('');
+  document.getElementById('modalSetsTable').innerHTML=ex.setsTable.map(r=>
+    `<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`
+  ).join('');
+  document.getElementById('exModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeExModal(){
+  document.getElementById('exModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExModal()});
+filterExercises();
+</script>
+</body>
+</html>

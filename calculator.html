@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الحاسبة — JMMY FIT</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#030303;--dark:#0A0A0A;--card:#0F0F0F;--card2:#141414;--card3:#1A1A1A;
+  --gold:#C9A84C;--gold-lt:#F2D060;--gold-dk:#7A5F20;
+  --gb:rgba(201,168,76,.12);--glow:rgba(201,168,76,.25);
+  --white:#F5F0E8;--muted:rgba(245,240,232,.48);--muted2:rgba(245,240,232,.18);
+  --border:rgba(245,240,232,.07);--gold-border:rgba(201,168,76,.2);
+  --green:#22C55E;--red:#EF4444;--blue:#3B82F6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:var(--black);color:var(--white);min-height:100vh}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* NAV */
+nav{
+  position:fixed;top:0;width:100%;z-index:100;
+  padding:16px 48px;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(3,3,3,.96);border-bottom:1px solid var(--gold-border);
+  backdrop-filter:blur(20px);
+}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:7px;color:var(--white);text-decoration:none}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:14px;align-items:center}
+.nav-link{font-size:12px;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.nav-link:hover{color:var(--gold)}
+.nav-dash{
+  font-size:12px;font-weight:700;color:var(--gold);
+  background:var(--gb);border:1px solid var(--gold-border);
+  padding:7px 18px;border-radius:2px;text-decoration:none;transition:all .3s;
+}
+.nav-dash:hover{background:var(--gold);color:var(--black)}
+
+/* HERO */
+.page-hero{
+  padding:100px 56px 56px;
+  background:var(--dark);border-bottom:1px solid var(--gold-border);
+  position:relative;overflow:hidden;
+}
+.page-hero-wm{
+  position:absolute;font-family:'Bebas Neue',sans-serif;
+  font-size:180px;color:rgba(201,168,76,.02);letter-spacing:10px;
+  bottom:-10px;left:-10px;pointer-events:none;user-select:none;
+}
+.page-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px}
+.page-tag-line{width:28px;height:1px;background:var(--gold)}
+.page-tag-txt{font-size:10px;font-weight:700;letter-spacing:5px;color:var(--gold);text-transform:uppercase}
+.page-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(40px,6vw,72px);letter-spacing:3px;line-height:.9;margin-bottom:12px;
+}
+.page-title span{
+  background:linear-gradient(120deg,var(--gold-lt),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.page-sub{font-size:14px;color:var(--muted);line-height:1.8}
+
+/* CONTENT */
+.content{padding:48px 56px;max-width:1100px;margin:0 auto}
+
+/* TABS */
+.main-tabs{
+  display:flex;gap:0;margin-bottom:40px;
+  border:1px solid var(--gold-border);border-radius:4px;overflow:hidden;
+  width:fit-content;
+}
+.main-tab{
+  padding:12px 32px;background:transparent;border:none;
+  color:var(--muted);font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:all .3s;letter-spacing:.5px;white-space:nowrap;
+}
+.main-tab.active{background:var(--gold);color:var(--black)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* CALC LAYOUT */
+.calc-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:24px;align-items:start;
+}
+.calc-form{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:32px;
+}
+.calc-result{
+  background:var(--card);border:1px solid var(--gold-border);
+  border-radius:10px;padding:32px;position:sticky;top:90px;
+}
+.calc-result::before{
+  content:'';display:block;height:2px;
+  background:linear-gradient(to right,var(--gold),transparent);
+  margin-bottom:28px;border-radius:1px;
+}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;font-size:24px;
+  letter-spacing:2px;color:var(--white);margin-bottom:22px;
+}
+.field{margin-bottom:18px}
+.field label{
+  display:block;font-size:10px;font-weight:700;
+  letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;
+}
+.field input,.field select{
+  width:100%;padding:12px 14px;
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:4px;color:var(--white);
+  font-family:'Cairo',sans-serif;font-size:14px;outline:none;
+  transition:border-color .3s;
+}
+.field input:focus,.field select:focus{border-color:var(--gold-border)}
+.field input::placeholder{color:var(--muted2)}
+.field select option{background:var(--card2)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.calc-btn{
+  width:100%;padding:14px;background:var(--gold);color:var(--black);
+  border:none;border-radius:4px;font-family:'Cairo',sans-serif;
+  font-size:15px;font-weight:800;cursor:pointer;transition:all .3s;margin-top:8px;
+}
+.calc-btn:hover{background:var(--gold-lt);transform:translateY(-2px);box-shadow:0 10px 30px var(--glow)}
+
+/* GENDER TOGGLE */
+.gender-toggle{display:flex;gap:0;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.gender-btn{
+  flex:1;padding:11px;background:transparent;border:none;
+  color:var(--muted);font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;transition:all .3s;
+}
+.gender-btn.active{background:var(--card2);color:var(--white);border-bottom:1px solid var(--gold)}
+
+/* ACTIVITY SELECT */
+.activity-opts{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.activity-opt{
+  padding:12px 14px;background:var(--card2);border:1px solid var(--border);
+  border-radius:4px;cursor:pointer;transition:all .3s;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.activity-opt:hover{border-color:var(--gold-border)}
+.activity-opt.selected{border-color:var(--gold);background:var(--gb)}
+.ao-name{font-size:13px;font-weight:600;color:var(--white)}
+.ao-desc{font-size:11px;color:var(--muted);margin-top:2px}
+.ao-multi{font-size:13px;font-weight:700;color:var(--gold)}
+
+/* RESULTS */
+.result-empty{
+  text-align:center;padding:32px 0;
+  font-size:13px;color:var(--muted2);
+}
+.result-empty span{display:block;font-size:36px;margin-bottom:10px}
+.bmi-display{text-align:center;margin-bottom:28px}
+.bmi-number{
+  font-family:'Bebas Neue',sans-serif;font-size:80px;
+  line-height:1;margin-bottom:4px;
+}
+.bmi-label{
+  font-size:18px;font-weight:700;padding:4px 20px;border-radius:4px;display:inline-block;
+}
+.bmi-bar-wrap{margin:20px 0}
+.bmi-bar{
+  height:10px;border-radius:5px;position:relative;margin-bottom:8px;
+  background:linear-gradient(to left,#EF4444 0%,#F97316 30%,#22C55E 50%,#EAB308 75%,#EF4444 100%);
+}
+.bmi-marker{
+  position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;
+  background:var(--white);border:2px solid var(--black);
+  transform:translateX(50%);transition:right .5s ease;
+}
+.bmi-scale{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.result-stats{display:flex;flex-direction:column;gap:12px}
+.result-stat{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 16px;background:var(--card2);border-radius:6px;
+}
+.rs-label{font-size:13px;color:var(--muted)}
+.rs-val{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold)}
+.rs-unit{font-size:12px;color:var(--muted);margin-right:3px}
+.result-divider{height:1px;background:var(--gold-border);margin:16px 0}
+.macros-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.macro-card{
+  background:var(--card2);border-radius:6px;padding:16px;text-align:center;
+  border-top:2px solid;
+}
+.macro-card.protein{border-color:#3B82F6}
+.macro-card.carbs{border-color:#EAB308}
+.macro-card.fat{border-color:#EF4444}
+.macro-num{font-family:'Bebas Neue',sans-serif;font-size:28px;line-height:1}
+.macro-label{font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:1px}
+.macro-pct{font-size:11px;color:var(--muted2);margin-top:2px}
+.macro-card.protein .macro-num{color:#93C5FD}
+.macro-card.carbs .macro-num{color:#FDE68A}
+.macro-card.fat .macro-num{color:#FCA5A5}
+
+/* Calorie goal cards */
+.goal-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.goal-card{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:6px;padding:14px;text-align:center;
+  cursor:pointer;transition:all .3s;
+}
+.goal-card:hover{border-color:var(--gold-border)}
+.goal-card.active{border-color:var(--gold);background:var(--gb)}
+.goal-card-num{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--gold)}
+.goal-card-lbl{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* WATER CALC */
+.water-result{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  padding:24px;background:var(--card2);border-radius:8px;margin-top:16px;
+}
+.water-icon{font-size:40px}
+.water-num{font-family:'Bebas Neue',sans-serif;font-size:52px;color:#60A5FA;line-height:1}
+.water-lbl{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* IDEAL WEIGHT */
+.iw-result{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;
+}
+.iw-card{
+  background:var(--card2);border-radius:6px;padding:16px;text-align:center;
+}
+.iw-num{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--gold)}
+.iw-lbl{font-size:11px;color:var(--muted)}
+
+/* RESPONSIVE */
+/* TABLET */
+@media(max-width:860px){
+  nav{padding:12px 18px}
+  .page-hero{padding:78px 18px 36px}
+  .content{padding:24px 18px}
+  .calc-layout{grid-template-columns:1fr 1fr;gap:16px}
+  .calc-result{position:sticky;top:72px}
+  .goal-cards{grid-template-columns:1fr 1fr 1fr}
+  .macros-grid{grid-template-columns:repeat(3,1fr)}
+  .main-tabs{width:100%}
+  .main-tab{flex:1;padding:10px 12px;font-size:12px}
+  .bmi-number{font-size:60px}
+}
+/* MOBILE */
+@media(max-width:580px){
+  nav{padding:12px 14px}
+  .page-hero{padding:74px 14px 28px}
+  .content{padding:18px 14px;max-width:100%}
+  .calc-layout{grid-template-columns:1fr;gap:14px}
+  .calc-result{position:static}
+  .main-tabs{overflow-x:auto;display:flex}
+  .main-tab{flex-shrink:0;padding:10px 16px;font-size:12px}
+  .gender-toggle button{padding:9px}
+  .activity-opts{gap:6px}
+  .activity-opt{padding:9px 10px}
+  .ao-name{font-size:12px}
+  .ao-desc{font-size:10px}
+  .goal-cards{grid-template-columns:1fr 1fr 1fr}
+  .macros-grid{grid-template-columns:repeat(3,1fr)}
+  .calc-form,.calc-result{border-radius:8px;padding:18px 16px}
+  .iw-result{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">JMMY<span>.</span>FIT</a>
+  <div class="nav-links">
+    <a href="exercises.html" class="nav-link">التمارين</a>
+    <a href="programs.html" class="nav-link">البرامج</a>
+    <a href="dashboard.html" class="nav-dash">لوحة التحكم</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="page-hero-wm">CALCULATOR</div>
+  <div class="page-tag"><div class="page-tag-line"></div><span class="page-tag-txt">الحاسبات العلمية</span></div>
+  <h1 class="page-title">احسب <span>أرقامك</span></h1>
+  <p class="page-sub">أدوات علمية دقيقة لحساب BMI والسعرات والماكرو والوزن المثالي</p>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+  <div class="main-tabs">
+    <button class="main-tab active" onclick="switchTab('bmi',this)">BMI</button>
+    <button class="main-tab" onclick="switchTab('calories',this)">السعرات</button>
+    <button class="main-tab" onclick="switchTab('water',this)">الماء</button>
+    <button class="main-tab" onclick="switchTab('ideal',this)">الوزن المثالي</button>
+  </div>
+
+  <!-- ══ BMI ══ -->
+  <div class="tab-content active" id="tab-bmi">
+    <div class="calc-layout">
+      <div class="calc-form">
+        <div class="section-title">حساب مؤشر كتلة الجسم</div>
+        <div class="field">
+          <label>الجنس</label>
+          <div class="gender-toggle">
+            <button class="gender-btn active" id="bmiGF" onclick="selectGender('bmi','female',this)">أنثى 👩</button>
+            <button class="gender-btn" id="bmiGM" onclick="selectGender('bmi','male',this)">ذكر 👨</button>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>العمر</label>
+            <input type="number" id="bmiAge" placeholder="25" min="10" max="90">
+          </div>
+          <div class="field">
+            <label>الطول (سم)</label>
+            <input type="number" id="bmiHeight" placeholder="165" min="100" max="250">
+          </div>
+        </div>
+        <div class="field">
+          <label>الوزن (كجم)</label>
+          <input type="number" id="bmiWeight" placeholder="65" min="30" max="300" step="0.1">
+        </div>
+        <button class="calc-btn" onclick="calcBMI()">احسب BMI ←</button>
+      </div>
+      <div class="calc-result" id="bmiResult">
+        <div class="result-empty"><span>📊</span>أدخلي بياناتك واضغطي احسب</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CALORIES ══ -->
+  <div class="tab-content" id="tab-calories">
+    <div class="calc-layout">
+      <div class="calc-form">
+        <div class="section-title">حساب السعرات والماكرو</div>
+        <div class="field">
+          <label>الجنس</label>
+          <div class="gender-toggle">
+            <button class="gender-btn active" id="calGF" onclick="selectGender('cal','female',this)">أنثى 👩</button>
+            <button class="gender-btn" id="calGM" onclick="selectGender('cal','male',this)">ذكر 👨</button>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>العمر</label>
+            <input type="number" id="calAge" placeholder="25">
+          </div>
+          <div class="field">
+            <label>الطول (سم)</label>
+            <input type="number" id="calHeight" placeholder="165">
+          </div>
+        </div>
+        <div class="field">
+          <label>الوزن (كجم)</label>
+          <input type="number" id="calWeight" placeholder="65" step="0.1">
+        </div>
+        <div class="field">
+          <label>مستوى النشاط</label>
+          <div class="activity-opts">
+            <div class="activity-opt selected" onclick="selectActivity(1.2,this)">
+              <div><div class="ao-name">خامل تقريباً</div><div class="ao-desc">لا تتمرنين أو نادراً</div></div>
+              <div class="ao-multi">×1.2</div>
+            </div>
+            <div class="activity-opt" onclick="selectActivity(1.375,this)">
+              <div><div class="ao-name">نشاط خفيف</div><div class="ao-desc">١-٣ أيام تمرين أسبوعياً</div></div>
+              <div class="ao-multi">×1.375</div>
+            </div>
+            <div class="activity-opt" onclick="selectActivity(1.55,this)">
+              <div><div class="ao-name">نشاط متوسط</div><div class="ao-desc">٣-٥ أيام تمرين أسبوعياً</div></div>
+              <div class="ao-multi">×1.55</div>
+            </div>
+            <div class="activity-opt" onclick="selectActivity(1.725,this)">
+              <div><div class="ao-name">نشاط عالي</div><div class="ao-desc">٦-٧ أيام تمرين أسبوعياً</div></div>
+              <div class="ao-multi">×1.725</div>
+            </div>
+            <div class="activity-opt" onclick="selectActivity(1.9,this)">
+              <div><div class="ao-name">نشاط مكثف جداً</div><div class="ao-desc">تمرين مضاعف + عمل بدني</div></div>
+              <div class="ao-multi">×1.9</div>
+            </div>
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calcCalories()">احسب السعرات ←</button>
+      </div>
+      <div class="calc-result" id="calResult">
+        <div class="result-empty"><span>🔥</span>أدخلي بياناتك واضغطي احسب</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ WATER ══ -->
+  <div class="tab-content" id="tab-water">
+    <div class="calc-layout">
+      <div class="calc-form">
+        <div class="section-title">حساب احتياج الماء اليومي</div>
+        <div class="field">
+          <label>الوزن (كجم)</label>
+          <input type="number" id="waterWeight" placeholder="65" step="0.1">
+        </div>
+        <div class="field">
+          <label>مستوى النشاط</label>
+          <select id="waterActivity">
+            <option value="1">قليل النشاط</option>
+            <option value="1.3" selected>متوسط النشاط</option>
+            <option value="1.6">عالي النشاط</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>درجة الحرارة</label>
+          <select id="waterTemp">
+            <option value="0">معتدل (أقل من ٢٥°)</option>
+            <option value="0.5">دافئ (٢٥-٣٥°)</option>
+            <option value="1">حار (أكثر من ٣٥°)</option>
+          </select>
+        </div>
+        <button class="calc-btn" onclick="calcWater()">احسب احتياج الماء ←</button>
+      </div>
+      <div class="calc-result" id="waterResult">
+        <div class="result-empty"><span>💧</span>أدخلي بياناتك واضغطي احسب</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ IDEAL WEIGHT ══ -->
+  <div class="tab-content" id="tab-ideal">
+    <div class="calc-layout">
+      <div class="calc-form">
+        <div class="section-title">الوزن المثالي</div>
+        <div class="field">
+          <label>الجنس</label>
+          <div class="gender-toggle">
+            <button class="gender-btn active" id="iwGF" onclick="selectGender('iw','female',this)">أنثى 👩</button>
+            <button class="gender-btn" id="iwGM" onclick="selectGender('iw','male',this)">ذكر 👨</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>الطول (سم)</label>
+          <input type="number" id="iwHeight" placeholder="165" min="100" max="250">
+        </div>
+        <div class="field">
+          <label>وزنك الحالي (كجم)</label>
+          <input type="number" id="iwWeight" placeholder="70" step="0.1">
+        </div>
+        <button class="calc-btn" onclick="calcIdealWeight()">احسب الوزن المثالي ←</button>
+      </div>
+      <div class="calc-result" id="iwResult">
+        <div class="result-empty"><span>⚖️</span>أدخلي بياناتك واضغطي احسب</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── SHARED STATE ── */
+const genders={bmi:'female',cal:'female',iw:'female'};
+let calActivityFactor=1.2;
+
+function selectGender(calc,g,btn){
+  genders[calc]=g;
+  const pref=calc==='bmi'?'bmiG':calc==='cal'?'calG':'iwG';
+  document.getElementById(pref+'F').classList.toggle('active',g==='female');
+  document.getElementById(pref+'M').classList.toggle('active',g==='male');
+}
+function selectActivity(factor,el){
+  calActivityFactor=factor;
+  document.querySelectorAll('.activity-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.main-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+function val(id){return parseFloat(document.getElementById(id).value)||0}
+
+/* ── BMI ── */
+function calcBMI(){
+  const h=val('bmiHeight'), w=val('bmiWeight'), age=val('bmiAge');
+  if(!h||!w){alert('يرجى إدخال الطول والوزن');return;}
+  const bmi=+(w/((h/100)**2)).toFixed(1);
+  let label,color,advice;
+  if(bmi<18.5){label='نحافة';color='#60A5FA';advice='تحتاجين زيادة كتلة عضلية وسعرات كافية'}
+  else if(bmi<25){label='وزن طبيعي';color='#4ADE80';advice='أنتِ في النطاق الصحي الممتاز! حافظي على ذلك'}
+  else if(bmi<30){label='زيادة وزن';color='#FDE68A';advice='يُنصح ببرنامج حرق دهون مع كوتش أحمد'}
+  else{label='سمنة';color='#FCA5A5';advice='ننصحك ببدء برنامج تحول كامل — تواصلي معنا'}
+
+  const markerPct=Math.min(98, Math.max(2, ((bmi-10)/30)*100));
+
+  document.getElementById('bmiResult').innerHTML=`
+    <div class="bmi-display">
+      <div class="bmi-number" style="color:${color}">${bmi}</div>
+      <div class="bmi-label" style="background:${color}20;color:${color}">${label}</div>
+    </div>
+    <div class="bmi-bar-wrap">
+      <div class="bmi-bar"><div class="bmi-marker" style="right:${markerPct}%"></div></div>
+      <div class="bmi-scale"><span>نحافة &lt;18.5</span><span>طبيعي 18.5-25</span><span>سمنة &gt;30</span></div>
+    </div>
+    <div class="result-divider"></div>
+    <div class="result-stats">
+      <div class="result-stat">
+        <span class="rs-label">BMI</span>
+        <span class="rs-val">${bmi}</span>
+      </div>
+      <div class="result-stat">
+        <span class="rs-label">التصنيف</span>
+        <span style="font-size:14px;font-weight:700;color:${color}">${label}</span>
+      </div>
+      <div class="result-stat">
+        <span class="rs-label">الطول / الوزن</span>
+        <span class="rs-val">${h}<span class="rs-unit">سم</span> / ${w}<span class="rs-unit">كجم</span></span>
+      </div>
+    </div>
+    <div class="result-divider"></div>
+    <div style="background:var(--gb);border:1px solid var(--gold-border);border-radius:6px;padding:14px 16px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gold);margin-bottom:6px">نصيحة أحمد جمال</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">${advice}</div>
+    </div>
+  `;
+}
+
+/* ── CALORIES ── */
+function calcCalories(){
+  const h=val('calHeight'),w=val('calWeight'),age=val('calAge');
+  if(!h||!w||!age){alert('يرجى إدخال جميع البيانات');return;}
+  const g=genders.cal;
+  // Mifflin-St Jeor
+  let bmr= g==='female'
+    ? 10*w + 6.25*h - 5*age - 161
+    : 10*w + 6.25*h - 5*age + 5;
+  const tdee=Math.round(bmr*calActivityFactor);
+  const cutCals=Math.round(tdee-400);
+  const bulkCals=Math.round(tdee+300);
+  const maintCals=tdee;
+
+  // Macros for cut (protein high, carbs moderate, fat moderate)
+  function getMacros(cals){
+    const prot=Math.round(w*2.0);
+    const fat=Math.round(cals*0.25/9);
+    const carbs=Math.round((cals-prot*4-fat*9)/4);
+    return{prot,fat,carbs};
+  }
+  const cutM=getMacros(cutCals);
+  const mainM=getMacros(maintCals);
+
+  document.getElementById('calResult').innerHTML=`
+    <div class="section-title" style="margin-bottom:16px">نتائجك</div>
+    <div class="result-stats">
+      <div class="result-stat">
+        <span class="rs-label">معدل الأيض الأساسي (BMR)</span>
+        <span class="rs-val">${Math.round(bmr)}<span class="rs-unit">سعرة</span></span>
+      </div>
+      <div class="result-stat">
+        <span class="rs-label">صيانة الوزن (TDEE)</span>
+        <span class="rs-val">${maintCals}<span class="rs-unit">سعرة</span></span>
+      </div>
+    </div>
+    <div class="result-divider"></div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gold);margin-bottom:12px">اختاري هدفك</div>
+    <div class="goal-cards">
+      <div class="goal-card active" onclick="document.querySelectorAll('.goal-card').forEach(c=>c.classList.remove('active'));this.classList.add('active');showMacros(${cutCals})">
+        <div class="goal-card-num">${cutCals}</div>
+        <div class="goal-card-lbl">حرق دهون</div>
+      </div>
+      <div class="goal-card" onclick="document.querySelectorAll('.goal-card').forEach(c=>c.classList.remove('active'));this.classList.add('active');showMacros(${maintCals})">
+        <div class="goal-card-num">${maintCals}</div>
+        <div class="goal-card-lbl">صيانة</div>
+      </div>
+      <div class="goal-card" onclick="document.querySelectorAll('.goal-card').forEach(c=>c.classList.remove('active'));this.classList.add('active');showMacros(${bulkCals})">
+        <div class="goal-card-num">${bulkCals}</div>
+        <div class="goal-card-lbl">بناء عضل</div>
+      </div>
+    </div>
+    <div class="result-divider"></div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gold);margin-bottom:12px">توزيع الماكرو</div>
+    <div id="macrosDisplay"></div>
+  `;
+  showMacros(cutCals, w);
+}
+
+function showMacros(cals, w){
+  const prot=Math.round((w||60)*2.0);
+  const fat=Math.round(cals*0.25/9);
+  const carbs=Math.round((cals-prot*4-fat*9)/4);
+  const el=document.getElementById('macrosDisplay');
+  if(!el) return;
+  el.innerHTML=`
+    <div class="macros-grid">
+      <div class="macro-card protein">
+        <div class="macro-num">${prot}</div>
+        <div class="macro-label">بروتين (جم)</div>
+        <div class="macro-pct">${Math.round(prot*4/cals*100)}%</div>
+      </div>
+      <div class="macro-card carbs">
+        <div class="macro-num">${Math.max(0,carbs)}</div>
+        <div class="macro-label">كارب (جم)</div>
+        <div class="macro-pct">${Math.round(Math.max(0,carbs)*4/cals*100)}%</div>
+      </div>
+      <div class="macro-card fat">
+        <div class="macro-num">${fat}</div>
+        <div class="macro-label">دهون (جم)</div>
+        <div class="macro-pct">${Math.round(fat*9/cals*100)}%</div>
+      </div>
+    </div>
+  `;
+}
+
+/* ── WATER ── */
+function calcWater(){
+  const w=val('waterWeight');
+  const act=parseFloat(document.getElementById('waterActivity').value)||1.3;
+  const temp=parseFloat(document.getElementById('waterTemp').value)||0;
+  if(!w){alert('يرجى إدخال وزنك');return;}
+  const base=w*0.033;
+  const total=+(base*act+temp*0.5).toFixed(2);
+  const cups=Math.round(total/0.25);
+  document.getElementById('waterResult').innerHTML=`
+    <div class="section-title" style="margin-bottom:16px">احتياجك اليومي من الماء</div>
+    <div class="water-result">
+      <div class="water-icon">💧</div>
+      <div>
+        <div class="water-num">${total}</div>
+        <div class="water-lbl">لتر / يوم</div>
+      </div>
+    </div>
+    <div class="result-divider"></div>
+    <div class="result-stats">
+      <div class="result-stat">
+        <span class="rs-label">بالأكواب (250 مل)</span>
+        <span class="rs-val">${cups}<span class="rs-unit">كوب</span></span>
+      </div>
+      <div class="result-stat">
+        <span class="rs-label">بالمل</span>
+        <span class="rs-val">${Math.round(total*1000)}<span class="rs-unit">مل</span></span>
+      </div>
+    </div>
+    <div class="result-divider"></div>
+    <div style="background:var(--gb);border:1px solid var(--gold-border);border-radius:6px;padding:14px 16px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gold);margin-bottom:6px">نصيحة</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">
+        وزّعي شربك على مدار اليوم — اشربي كوباً فور الاستيقاظ وكوباً قبل كل وجبة.
+        ${total<2?'محتاجة زيادة الشرب!':'كمية ممتازة! حافظي عليها.'}
+      </div>
+    </div>
+  `;
+}
+
+/* ── IDEAL WEIGHT ── */
+function calcIdealWeight(){
+  const h=val('iwHeight'), w=val('iwWeight');
+  if(!h){alert('يرجى إدخال الطول');return;}
+  const g=genders.iw;
+  const hIn=(h/2.54);
+  // Devine formula
+  const devine=g==='female'
+    ? +(45.5 + 2.3*(hIn-60)).toFixed(1)
+    : +(50 + 2.3*(hIn-60)).toFixed(1);
+  // Robinson formula
+  const robinson=g==='female'
+    ? +(49 + 1.7*(hIn-60)).toFixed(1)
+    : +(52 + 1.9*(hIn-60)).toFixed(1);
+  // BMI range (18.5-25)
+  const hm=h/100;
+  const bmiMin=+(18.5*hm*hm).toFixed(1);
+  const bmiMax=+(25*hm*hm).toFixed(1);
+  const diff=w ? (w-devine).toFixed(1) : null;
+  document.getElementById('iwResult').innerHTML=`
+    <div class="section-title" style="margin-bottom:16px">نطاق وزنك المثالي</div>
+    <div class="iw-result">
+      <div class="iw-card">
+        <div class="iw-num">${bmiMin} — ${bmiMax}</div>
+        <div class="iw-lbl">نطاق BMI طبيعي (كجم)</div>
+      </div>
+      <div class="iw-card">
+        <div class="iw-num">${devine}</div>
+        <div class="iw-lbl">معادلة Devine (كجم)</div>
+      </div>
+    </div>
+    <div class="result-divider"></div>
+    <div class="result-stats">
+      <div class="result-stat">
+        <span class="rs-label">معادلة Robinson</span>
+        <span class="rs-val">${robinson}<span class="rs-unit">كجم</span></span>
+      </div>
+      ${w?`<div class="result-stat">
+        <span class="rs-label">الفرق عن وزنك الحالي</span>
+        <span class="rs-val" style="color:${diff<=0?'#4ADE80':'#FCA5A5'}">${diff>0?'+':''}${diff}<span class="rs-unit">كجم</span></span>
+      </div>`:''}
+    </div>
+    <div class="result-divider"></div>
+    <div style="background:var(--gb);border:1px solid var(--gold-border);border-radius:6px;padding:14px 16px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gold);margin-bottom:6px">تذكري</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">
+        الوزن المثالي مجرد مرجع — التركيبة العضلية وقياسات الجسم أهم من الرقم على الميزان!
+      </div>
+    </div>
+  `;
+}
+</script>
+</body>
+</html>

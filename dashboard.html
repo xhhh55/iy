@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم — JMMY FIT</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#030303;--dark:#0A0A0A;--card:#0F0F0F;--card2:#141414;--card3:#1A1A1A;
+  --gold:#C9A84C;--gold-lt:#F2D060;--gold-dk:#7A5F20;
+  --gb:rgba(201,168,76,.12);--glow:rgba(201,168,76,.25);
+  --white:#F5F0E8;--muted:rgba(245,240,232,.48);--muted2:rgba(245,240,232,.18);
+  --border:rgba(245,240,232,.07);--gold-border:rgba(201,168,76,.2);
+  --green:#22C55E;--red:#EF4444;--blue:#3B82F6;
+  --sidebar:200px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:var(--black);color:var(--white);display:flex;min-height:100vh}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* SIDEBAR */
+.sidebar{
+  width:var(--sidebar);min-height:100vh;
+  background:var(--dark);border-left:1px solid var(--gold-border);
+  display:flex;flex-direction:column;position:fixed;top:0;right:0;z-index:100;
+}
+.sidebar-logo{
+  padding:22px 20px 20px;
+  border-bottom:1px solid var(--gold-border);
+}
+.sidebar-logo a{
+  font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:6px;
+  color:var(--white);text-decoration:none;
+}
+.sidebar-logo span{color:var(--gold)}
+.sidebar-user{
+  padding:18px 20px;border-bottom:1px solid var(--border);
+}
+.user-av{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dk));
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;color:var(--black);
+  margin-bottom:8px;
+}
+.user-name{font-size:13px;font-weight:700;color:var(--white)}
+.user-plan{
+  font-size:10px;color:var(--gold);letter-spacing:1px;
+  background:var(--gb);padding:2px 8px;border-radius:2px;display:inline-block;margin-top:4px;
+}
+.sidebar-nav{flex:1;padding:14px 0}
+.nav-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 20px;cursor:pointer;
+  font-size:13px;font-weight:600;color:var(--muted);
+  transition:all .25s;border-right:2px solid transparent;
+  text-decoration:none;
+}
+.nav-item:hover{color:var(--white);background:rgba(255,255,255,.03)}
+.nav-item.active{color:var(--gold);border-right-color:var(--gold);background:var(--gb)}
+.nav-icon{font-size:16px;width:20px;text-align:center}
+.sidebar-bottom{
+  padding:16px 20px;border-top:1px solid var(--border);
+}
+.logout-btn{
+  width:100%;padding:10px;background:transparent;
+  border:1px solid rgba(239,68,68,.25);border-radius:4px;
+  color:rgba(239,68,68,.7);font-family:'Cairo',sans-serif;
+  font-size:12px;font-weight:600;cursor:pointer;transition:all .3s;
+}
+.logout-btn:hover{background:rgba(239,68,68,.1);color:#EF4444}
+
+/* MAIN */
+.main{
+  margin-right:var(--sidebar);flex:1;
+  padding:32px 36px;min-height:100vh;
+}
+
+/* Top bar */
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:32px;
+}
+.page-title{
+  font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:2px;
+}
+.page-title span{color:var(--gold)}
+.topbar-right{display:flex;gap:12px;align-items:center}
+.date-badge{
+  font-size:11px;color:var(--muted);
+  background:var(--card);border:1px solid var(--border);
+  padding:8px 14px;border-radius:4px;
+}
+
+/* PAGE SECTIONS */
+.page-section{display:none}
+.page-section.active{display:block}
+
+/* ─── OVERVIEW ─── */
+.stats-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:16px;margin-bottom:24px;
+}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:22px 20px;
+  position:relative;overflow:hidden;transition:border-color .3s;
+}
+.stat-card:hover{border-color:var(--gold-border)}
+.stat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:transparent;transition:background .3s;
+}
+.stat-card:hover::before{background:var(--gold)}
+.stat-label{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.stat-val{
+  font-family:'Bebas Neue',sans-serif;font-size:42px;
+  color:var(--gold);line-height:1;
+}
+.stat-unit{font-size:13px;color:var(--muted);margin-right:4px}
+.stat-change{font-size:11px;margin-top:6px}
+.stat-change.up{color:var(--green)}
+.stat-change.down{color:var(--red)}
+
+.overview-grid{
+  display:grid;grid-template-columns:2fr 1fr;
+  gap:16px;margin-bottom:24px;
+}
+
+/* Progress chart */
+.chart-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:24px;
+}
+.card-title{
+  font-size:13px;font-weight:700;color:var(--white);
+  margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;
+}
+.card-badge{
+  font-size:9px;font-weight:700;letter-spacing:2px;
+  color:var(--gold);background:var(--gb);
+  padding:3px 8px;border-radius:2px;text-transform:uppercase;
+}
+.chart-wrap{
+  height:160px;display:flex;align-items:flex-end;
+  gap:8px;position:relative;
+}
+.chart-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.chart-bar{
+  width:100%;border-radius:3px 3px 0 0;
+  background:linear-gradient(to top,var(--gold-dk),var(--gold));
+  transition:height .8s ease;min-height:4px;
+  position:relative;
+}
+.chart-bar:hover::after{
+  content:attr(data-val);
+  position:absolute;top:-24px;left:50%;transform:translateX(-50%);
+  font-size:10px;color:var(--gold);white-space:nowrap;
+}
+.chart-lbl{font-size:9px;color:var(--muted);text-align:center}
+
+/* Today workout */
+.today-card{
+  background:var(--card);border:1px solid var(--gold-border);
+  border-radius:8px;padding:24px;position:relative;overflow:hidden;
+}
+.today-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,transparent,var(--gold),transparent);
+}
+.today-day{font-size:10px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+.today-title{font-size:16px;font-weight:800;color:var(--white);margin-bottom:16px}
+.exercise-list{display:flex;flex-direction:column;gap:8px}
+.ex-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 12px;background:var(--card2);border-radius:4px;
+  font-size:12px;
+}
+.ex-name{color:var(--white);font-weight:600}
+.ex-sets{color:var(--gold);font-weight:700;font-size:11px}
+.ex-check{
+  width:20px;height:20px;border-radius:50%;
+  border:1px solid var(--gold-border);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;transition:all .2s;
+}
+.ex-check.done{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.rest-day{
+  text-align:center;padding:24px 0;
+  font-size:28px;margin-bottom:8px;
+}
+.rest-txt{font-size:13px;color:var(--muted);text-align:center}
+
+/* Quick actions */
+.quick-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:12px;margin-bottom:24px;
+}
+.quick-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:18px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  cursor:pointer;text-decoration:none;transition:all .3s;
+}
+.quick-card:hover{border-color:var(--gold-border);transform:translateY(-3px)}
+.quick-icon{font-size:24px}
+.quick-txt{font-size:12px;color:var(--muted);text-align:center;font-weight:600}
+
+/* ─── CHECKIN ─── */
+.checkin-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.form-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:28px;
+}
+.field{margin-bottom:18px}
+.field label{
+  display:block;font-size:10px;font-weight:700;
+  letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:7px;
+}
+.field input,.field textarea,.field select{
+  width:100%;padding:12px 14px;
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:4px;color:var(--white);
+  font-family:'Cairo',sans-serif;font-size:13px;outline:none;
+  transition:border-color .3s;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold-border)}
+.field input::placeholder{color:var(--muted2)}
+.field textarea{resize:vertical;min-height:80px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.save-btn{
+  width:100%;padding:13px;
+  background:var(--gold);color:var(--black);
+  border:none;border-radius:4px;
+  font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:all .3s;
+}
+.save-btn:hover{background:var(--gold-lt);transform:translateY(-2px);box-shadow:0 8px 24px var(--glow)}
+
+/* Checkin history */
+.history-list{display:flex;flex-direction:column;gap:12px}
+.history-item{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:6px;padding:16px 18px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.hi-date{font-size:11px;color:var(--gold);font-weight:700}
+.hi-data{display:flex;gap:20px}
+.hi-stat{text-align:center}
+.hi-val{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--white)}
+.hi-lbl{font-size:9px;color:var(--muted);letter-spacing:1px}
+.hi-change{font-size:10px}
+.hi-change.up{color:var(--green)}
+.hi-change.down{color:var(--red)}
+.empty-state{
+  text-align:center;padding:48px;
+  font-size:13px;color:var(--muted);
+}
+.empty-icon{font-size:40px;margin-bottom:12px;display:block}
+
+/* ─── SCHEDULE ─── */
+.week-grid{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  gap:8px;margin-bottom:24px;
+}
+.day-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:14px 10px;text-align:center;
+  transition:border-color .3s;cursor:pointer;
+}
+.day-card.today{border-color:var(--gold)}
+.day-card.completed{border-color:rgba(34,197,94,.3)}
+.day-card.rest-card{opacity:.5}
+.day-name{font-size:9px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.day-num{
+  font-family:'Bebas Neue',sans-serif;font-size:26px;
+  color:var(--white);line-height:1;margin-bottom:8px;
+}
+.day-card.today .day-num{color:var(--gold)}
+.day-type{font-size:10px;color:var(--muted);line-height:1.4}
+.day-dot{
+  width:8px;height:8px;border-radius:50%;
+  margin:8px auto 0;
+}
+.dot-workout{background:var(--gold)}
+.dot-rest{background:var(--border)}
+.dot-done{background:var(--green)}
+
+.schedule-detail{
+  background:var(--card);border:1px solid var(--gold-border);
+  border-radius:8px;padding:28px;
+}
+.workout-section{margin-bottom:24px}
+.workout-section-title{
+  font-size:11px;font-weight:700;letter-spacing:3px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:12px;
+  display:flex;align-items:center;gap:10px;
+}
+.workout-section-title::after{content:'';flex:1;height:1px;background:var(--gold-border)}
+.exercise-table{width:100%;border-collapse:collapse}
+.exercise-table th{
+  font-size:9px;font-weight:700;letter-spacing:2px;
+  color:var(--muted);text-transform:uppercase;
+  padding:8px 12px;text-align:right;
+  border-bottom:1px solid var(--border);
+}
+.exercise-table td{
+  padding:12px 12px;font-size:13px;color:var(--white);
+  border-bottom:1px solid rgba(255,255,255,.03);vertical-align:middle;
+}
+.exercise-table tr:last-child td{border-bottom:none}
+.ex-muscle{
+  font-size:10px;color:var(--gold);background:var(--gb);
+  padding:2px 8px;border-radius:2px;
+}
+.done-toggle{
+  width:22px;height:22px;border-radius:50%;
+  border:1px solid var(--gold-border);cursor:pointer;
+  background:transparent;font-size:11px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;margin:0 auto;
+}
+.done-toggle.checked{background:var(--gold);border-color:var(--gold);color:var(--black)}
+
+/* ─── SETTINGS ─── */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:28px;left:28px;
+  background:var(--card2);border:1px solid var(--gold-border);
+  border-radius:6px;padding:14px 20px;
+  font-size:13px;color:var(--white);
+  transform:translateY(20px);opacity:0;
+  transition:all .35s;z-index:9999;pointer-events:none;
+  display:flex;align-items:center;gap:10px;
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ─── MOBILE BOTTOM NAV ─── */
+.mobile-nav{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;z-index:200;
+  background:rgba(10,10,10,.98);
+  border-top:1px solid var(--gold-border);
+  backdrop-filter:blur(20px);
+  padding:8px 0 env(safe-area-inset-bottom,8px);
+}
+.mobile-nav-inner{display:flex;justify-content:space-around;align-items:center}
+.mob-nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:6px 12px;cursor:pointer;
+  font-size:10px;color:var(--muted);font-weight:600;
+  background:none;border:none;text-decoration:none;
+  transition:color .2s;
+}
+.mob-nav-item.active,.mob-nav-item:hover{color:var(--gold)}
+.mob-nav-icon{font-size:20px;line-height:1}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .sidebar{display:none}
+  .mobile-nav{display:block}
+  .main{margin-right:0;padding:20px 16px 90px}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .overview-grid{grid-template-columns:1fr}
+  .quick-row{grid-template-columns:repeat(2,1fr)}
+  .week-grid{grid-template-columns:repeat(4,1fr)}
+  .checkin-grid{grid-template-columns:1fr}
+  .settings-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-nav">
+  <div class="mobile-nav-inner">
+    <a class="mob-nav-item active" id="mn-overview" onclick="mobileNav('overview',this)" href="#">
+      <span class="mob-nav-icon">📊</span>الرئيسية
+    </a>
+    <a class="mob-nav-item" id="mn-schedule" onclick="mobileNav('schedule',this)" href="#">
+      <span class="mob-nav-icon">📅</span>الجدول
+    </a>
+    <a class="mob-nav-item" id="mn-checkin" onclick="mobileNav('checkin',this)" href="#">
+      <span class="mob-nav-icon">✍️</span>قياساتي
+    </a>
+    <a class="mob-nav-item" href="exercises.html">
+      <span class="mob-nav-icon">💪</span>تمارين
+    </a>
+    <a class="mob-nav-item" id="mn-settings" onclick="mobileNav('settings',this)" href="#">
+      <span class="mob-nav-icon">⚙️</span>حسابي
+    </a>
+  </div>
+</nav>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <a href="index.html">JMMY<span>.</span>FIT</a>
+  </div>
+  <div class="sidebar-user">
+    <div class="user-av" id="sideAv">—</div>
+    <div class="user-name" id="sideName">—</div>
+    <div class="user-plan" id="sidePlan">Free</div>
+  </div>
+  <nav class="sidebar-nav">
+    <a class="nav-item active" onclick="showSection('overview')" href="#">
+      <span class="nav-icon">📊</span>نظرة عامة
+    </a>
+    <a class="nav-item" onclick="showSection('schedule')" href="#">
+      <span class="nav-icon">📅</span>الجدول
+    </a>
+    <a class="nav-item" onclick="showSection('checkin')" href="#">
+      <span class="nav-icon">✍️</span>سجّل تقدمك
+    </a>
+    <a class="nav-item" href="exercises.html">
+      <span class="nav-icon">💪</span>مكتبة التمارين
+    </a>
+    <a class="nav-item" href="calculator.html">
+      <span class="nav-icon">🔢</span>الحاسبة
+    </a>
+    <a class="nav-item" href="programs.html">
+      <span class="nav-icon">🏋️</span>البرامج
+    </a>
+    <a class="nav-item" onclick="showSection('settings')" href="#">
+      <span class="nav-icon">⚙️</span>الإعدادات
+    </a>
+  </nav>
+  <div class="sidebar-bottom">
+    <button class="logout-btn" onclick="doLogout()">تسجيل الخروج</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="page-title">لوحة <span>التحكم</span></div>
+    <div class="topbar-right">
+      <div class="date-badge" id="dateBadge"></div>
+    </div>
+  </div>
+
+  <!-- ══ OVERVIEW ══ -->
+  <div class="page-section active" id="sec-overview">
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">الوزن الحالي</div>
+        <div><span class="stat-val" id="statWeight">—</span><span class="stat-unit">كجم</span></div>
+        <div class="stat-change" id="statWeightChange"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">تمارين هذا الأسبوع</div>
+        <div><span class="stat-val" id="statWorkouts">0</span><span class="stat-unit">/ 5</span></div>
+        <div class="stat-change up" id="statWorkoutsChange"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">أسابيع في البرنامج</div>
+        <div><span class="stat-val" id="statWeeks">1</span><span class="stat-unit">/ 12</span></div>
+        <div class="stat-change up"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">BMI</div>
+        <div><span class="stat-val" id="statBMI">—</span></div>
+        <div class="stat-change" id="statBMILabel"></div>
+      </div>
+    </div>
+
+    <div class="overview-grid">
+      <!-- Chart -->
+      <div class="chart-card">
+        <div class="card-title">
+          تقدم الوزن <span class="card-badge">آخر ٨ أسابيع</span>
+        </div>
+        <div class="chart-wrap" id="weightChart">
+          <div style="text-align:center;width:100%;color:var(--muted);font-size:13px;align-self:center">
+            سجّل وزنك أسبوعياً لمشاهدة الرسم البياني
+          </div>
+        </div>
+      </div>
+
+      <!-- Today -->
+      <div class="today-card">
+        <div class="today-day" id="todayLabel">اليوم</div>
+        <div class="today-title" id="todayWorkoutTitle">—</div>
+        <div id="todayWorkoutBody"></div>
+      </div>
+    </div>
+
+    <div class="quick-row">
+      <a class="quick-card" onclick="showSection('checkin')">
+        <div class="quick-icon">✍️</div>
+        <div class="quick-txt">سجّل تقدمك</div>
+      </a>
+      <a class="quick-card" href="exercises.html">
+        <div class="quick-icon">💪</div>
+        <div class="quick-txt">مكتبة التمارين</div>
+      </a>
+      <a class="quick-card" href="calculator.html">
+        <div class="quick-icon">🔢</div>
+        <div class="quick-txt">حاسبة السعرات</div>
+      </a>
+      <a class="quick-card" href="programs.html">
+        <div class="quick-icon">🏋️</div>
+        <div class="quick-txt">البرامج</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ══ SCHEDULE ══ -->
+  <div class="page-section" id="sec-schedule">
+    <div class="week-grid" id="weekGrid"></div>
+    <div class="schedule-detail" id="scheduleDetail"></div>
+  </div>
+
+  <!-- ══ CHECKIN ══ -->
+  <div class="page-section" id="sec-checkin">
+    <div class="checkin-grid">
+      <div class="form-card">
+        <div class="card-title">سجّل قياساتك الأسبوعية <span class="card-badge">Check-in</span></div>
+        <div class="field-row">
+          <div class="field">
+            <label>الوزن (كجم)</label>
+            <input type="number" id="ciWeight" placeholder="65.5" step="0.1">
+          </div>
+          <div class="field">
+            <label>الدهون (%)</label>
+            <input type="number" id="ciFat" placeholder="22" step="0.1">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>الخصر (سم)</label>
+            <input type="number" id="ciWaist" placeholder="72">
+          </div>
+          <div class="field">
+            <label>الأرداف (سم)</label>
+            <input type="number" id="ciHips" placeholder="96">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>الصدر (سم)</label>
+            <input type="number" id="ciChest" placeholder="88">
+          </div>
+          <div class="field">
+            <label>العضد (سم)</label>
+            <input type="number" id="ciArm" placeholder="28">
+          </div>
+        </div>
+        <div class="field">
+          <label>ملاحظات</label>
+          <textarea id="ciNote" placeholder="كيف كان الأسبوع؟ أي ملاحظات؟"></textarea>
+        </div>
+        <div class="field">
+          <label>مستوى الطاقة</label>
+          <select id="ciEnergy">
+            <option value="">اختاري...</option>
+            <option value="5">💪 ممتاز</option>
+            <option value="4">😊 جيد جداً</option>
+            <option value="3">😐 عادي</option>
+            <option value="2">😔 منخفض</option>
+            <option value="1">😞 سيئ</option>
+          </select>
+        </div>
+        <button class="save-btn" onclick="saveCheckIn()">حفظ القياسات ✓</button>
+      </div>
+
+      <div class="form-card">
+        <div class="card-title">سجل القياسات السابق <span class="card-badge">History</span></div>
+        <div id="checkInHistory">
+          <div class="empty-state">
+            <span class="empty-icon">📋</span>
+            لم تسجّل أي قياسات بعد.<br>ابدأ بتسجيل قياساتك الأسبوعية.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SETTINGS ══ -->
+  <div class="page-section" id="sec-settings">
+    <div class="settings-grid">
+      <div class="form-card">
+        <div class="card-title">معلوماتك الشخصية</div>
+        <div class="field">
+          <label>الاسم الكامل</label>
+          <input type="text" id="setName" placeholder="اسمك">
+        </div>
+        <div class="field">
+          <label>رقم الهاتف</label>
+          <input type="tel" id="setPhone" placeholder="01xxxxxxxxx">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>الطول (سم)</label>
+            <input type="number" id="setHeight" placeholder="165">
+          </div>
+          <div class="field">
+            <label>العمر</label>
+            <input type="number" id="setAge" placeholder="25">
+          </div>
+        </div>
+        <div class="field">
+          <label>هدفك الحالي</label>
+          <select id="setGoal">
+            <option value="fat_loss">حرق دهون</option>
+            <option value="muscle">بناء عضل</option>
+            <option value="recomp">إعادة تكوين الجسم</option>
+            <option value="hourglass">شكل ساعة رملية</option>
+            <option value="glutes">جلوتس أكتر</option>
+          </select>
+        </div>
+        <button class="save-btn" onclick="saveSettings()">حفظ التغييرات</button>
+      </div>
+      <div class="form-card">
+        <div class="card-title">إحصائيات الحساب</div>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:8px">
+          <div style="display:flex;justify-content:space-between;padding:14px;background:var(--card2);border-radius:6px">
+            <span style="font-size:13px;color:var(--muted)">تاريخ الانضمام</span>
+            <span style="font-size:13px;font-weight:700" id="joinDate">—</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:14px;background:var(--card2);border-radius:6px">
+            <span style="font-size:13px;color:var(--muted)">عدد Check-ins</span>
+            <span style="font-size:13px;font-weight:700;color:var(--gold)" id="totalCheckins">0</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:14px;background:var(--card2);border-radius:6px">
+            <span style="font-size:13px;color:var(--muted)">البريد الإلكتروني</span>
+            <span style="font-size:12px;color:var(--muted)" id="setEmail">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══ AUTH GUARD ══ */
+let session = JSON.parse(localStorage.getItem('jf_session')||'null');
+if(!session){ window.location.href='login.html'; }
+
+/* ══ INIT ══ */
+function getUser(){
+  const users = JSON.parse(localStorage.getItem('jf_users')||'[]');
+  const u = users.find(x=>x.email===session.email) || session;
+  return u;
+}
+function saveUser(u){
+  const users = JSON.parse(localStorage.getItem('jf_users')||'[]');
+  const idx = users.findIndex(x=>x.email===u.email);
+  if(idx>=0) users[idx]=u; else users.push(u);
+  localStorage.setItem('jf_users', JSON.stringify(users));
+  localStorage.setItem('jf_session', JSON.stringify(u));
+  session = u;
+}
+
+const DAYS_AR = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+/* ══ SCHEDULE DATA ══ */
+const WEEKLY_PLAN = [
+  { day:'الأحد',   type:'Upper Body',  rest:false, exercises:[
+    {name:'Bench Press',      muscle:'صدر',    sets:4,reps:'8-10'},
+    {name:'Bent Over Row',    muscle:'ظهر',    sets:4,reps:'8-10'},
+    {name:'Shoulder Press',   muscle:'أكتاف',  sets:3,reps:'10-12'},
+    {name:'Bicep Curl',       muscle:'بايسبس', sets:3,reps:'12-15'},
+    {name:'Tricep Extension', muscle:'ترايسبس',sets:3,reps:'12-15'},
+  ]},
+  { day:'الاثنين', type:'Lower Body',  rest:false, exercises:[
+    {name:'Squat',            muscle:'كوادز',  sets:4,reps:'8-10'},
+    {name:'Romanian Deadlift',muscle:'هامسترينج',sets:4,reps:'10-12'},
+    {name:'Hip Thrust',       muscle:'جلوتس', sets:4,reps:'12-15'},
+    {name:'Leg Press',        muscle:'كوادز',  sets:3,reps:'12-15'},
+    {name:'Calf Raise',       muscle:'ساق',    sets:4,reps:'15-20'},
+  ]},
+  { day:'الثلاثاء',type:'Rest',        rest:true,  exercises:[] },
+  { day:'الأربعاء',type:'Push',        rest:false, exercises:[
+    {name:'Incline DB Press', muscle:'صدر',    sets:4,reps:'10-12'},
+    {name:'Lateral Raise',    muscle:'أكتاف',  sets:4,reps:'15-20'},
+    {name:'Cable Fly',        muscle:'صدر',    sets:3,reps:'12-15'},
+    {name:'Front Raise',      muscle:'أكتاف',  sets:3,reps:'12-15'},
+    {name:'Tricep Pushdown',  muscle:'ترايسبس',sets:4,reps:'12-15'},
+  ]},
+  { day:'الخميس', type:'Pull + Glutes',rest:false, exercises:[
+    {name:'Pull Down',        muscle:'ظهر',    sets:4,reps:'10-12'},
+    {name:'Seated Row',       muscle:'ظهر',    sets:4,reps:'10-12'},
+    {name:'Sumo Deadlift',    muscle:'جلوتس', sets:3,reps:'10-12'},
+    {name:'Face Pull',        muscle:'أكتاف',  sets:3,reps:'15-20'},
+    {name:'Hammer Curl',      muscle:'بايسبس', sets:3,reps:'12-15'},
+  ]},
+  { day:'الجمعة', type:'Legs Focus',   rest:false, exercises:[
+    {name:'Hack Squat',       muscle:'كوادز',  sets:4,reps:'10-12'},
+    {name:'Hip Thrust',       muscle:'جلوتس', sets:5,reps:'12-15'},
+    {name:'Leg Curl',         muscle:'هامسترينج',sets:4,reps:'12-15'},
+    {name:'Abductor Machine', muscle:'جلوتس', sets:4,reps:'15-20'},
+    {name:'Walking Lunges',   muscle:'كوادز',  sets:3,reps:'12 لكل ساق'},
+  ]},
+  { day:'السبت',  type:'Rest',         rest:true,  exercises:[] },
+];
+
+/* ══ INIT PAGE ══ */
+window.addEventListener('DOMContentLoaded', ()=>{
+  const user = getUser();
+  const initials = user.name ? user.name.split(' ').map(w=>w[0]).join('').substring(0,2) : '؟';
+  document.getElementById('sideAv').textContent = initials;
+  document.getElementById('sideName').textContent = user.name || session.email;
+  document.getElementById('sidePlan').textContent = user.program || 'Free Plan';
+
+  const now = new Date();
+  document.getElementById('dateBadge').textContent =
+    DAYS_AR[now.getDay()] + '، ' + now.getDate() + ' ' + MONTHS_AR[now.getMonth()] + ' ٢٠٢٦';
+
+  loadOverview(user);
+  buildWeekGrid(user);
+  loadCheckInHistory(user);
+  fillSettings(user);
+});
+
+/* ══ OVERVIEW ══ */
+function loadOverview(user){
+  const checkins = user.checkIns || [];
+  const last = checkins[checkins.length-1];
+  const prev = checkins[checkins.length-2];
+
+  if(last){
+    document.getElementById('statWeight').textContent = last.weight||'—';
+    if(prev && prev.weight && last.weight){
+      const diff = (last.weight - prev.weight).toFixed(1);
+      const el = document.getElementById('statWeightChange');
+      el.textContent = (diff>0?'↑ +':'↓ ')+diff+' كجم من الأسبوع الماضي';
+      el.className = 'stat-change '+(diff<=0?'up':'down');
+    }
+    if(last.weight && user.height){
+      const h = user.height/100;
+      const bmi = (last.weight/(h*h)).toFixed(1);
+      document.getElementById('statBMI').textContent = bmi;
+      const bl = bmi<18.5?'نحافة':bmi<25?'طبيعي':bmi<30?'زيادة وزن':'سمنة';
+      document.getElementById('statBMILabel').textContent = bl;
+    }
+  }
+  // Workouts count this week
+  document.getElementById('statWeeks').textContent = checkins.length || '1';
+
+  // Chart
+  if(checkins.length>=2){
+    const recent = checkins.slice(-8);
+    const max = Math.max(...recent.map(c=>c.weight||0));
+    const min = Math.min(...recent.map(c=>c.weight||0));
+    const range = max-min || 1;
+    const wrap = document.getElementById('weightChart');
+    wrap.innerHTML = '';
+    recent.forEach(c=>{
+      const pct = Math.max(10, ((c.weight-min)/range)*100);
+      const bw = document.createElement('div');
+      bw.className='chart-bar-wrap';
+      bw.innerHTML=`
+        <div class="chart-bar" style="height:${pct}%" data-val="${c.weight||''}كجم"></div>
+        <div class="chart-lbl">${(c.date||'').slice(5)}</div>
+      `;
+      wrap.appendChild(bw);
+    });
+  }
+
+  // Today workout
+  const today = new Date().getDay();
+  const plan = WEEKLY_PLAN[today];
+  const todayLabel = document.getElementById('todayLabel');
+  const todayTitle = document.getElementById('todayWorkoutTitle');
+  const todayBody  = document.getElementById('todayWorkoutBody');
+  todayLabel.textContent = DAYS_AR[today];
+  if(plan.rest){
+    todayTitle.textContent = 'يوم راحة 😴';
+    todayBody.innerHTML = '<div class="rest-day">🛌</div><p class="rest-txt">الراحة جزء أساسي من التدريب. كُل كويس واسترح!</p>';
+  } else {
+    todayTitle.textContent = plan.type;
+    const exList = document.createElement('div'); exList.className='exercise-list';
+    plan.exercises.slice(0,4).forEach((ex,i)=>{
+      const row=document.createElement('div'); row.className='ex-row';
+      row.innerHTML=`
+        <div class="ex-name">${ex.name}</div>
+        <div class="ex-sets">${ex.sets}×${ex.reps}</div>
+        <div class="ex-check" id="ec${i}" onclick="toggleExCheck(${i},this)"></div>
+      `;
+      exList.appendChild(row);
+    });
+    todayBody.appendChild(exList);
+  }
+}
+
+function toggleExCheck(i, el){
+  el.classList.toggle('done');
+  el.textContent = el.classList.contains('done') ? '✓' : '';
+}
+
+/* ══ WEEK GRID ══ */
+function buildWeekGrid(user){
+  const grid = document.getElementById('weekGrid');
+  const detail = document.getElementById('scheduleDetail');
+  const today = new Date().getDay();
+  grid.innerHTML='';
+  WEEKLY_PLAN.forEach((plan,i)=>{
+    const card=document.createElement('div');
+    card.className='day-card'+(i===today?' today':'')+(plan.rest?' rest-card':'');
+    card.innerHTML=`
+      <div class="day-name">${plan.day}</div>
+      <div class="day-num">${i+1}</div>
+      <div class="day-type">${plan.type}</div>
+      <div class="day-dot ${plan.rest?'dot-rest':'dot-workout'}"></div>
+    `;
+    card.onclick=()=>showDayDetail(plan, detail);
+    grid.appendChild(card);
+  });
+  // Show today by default
+  showDayDetail(WEEKLY_PLAN[today], detail);
+}
+
+function showDayDetail(plan, container){
+  if(plan.rest){
+    container.innerHTML=`
+      <div style="text-align:center;padding:48px">
+        <div style="font-size:48px;margin-bottom:16px">🛌</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);letter-spacing:2px;margin-bottom:8px">يوم راحة</div>
+        <p style="font-size:13px;color:var(--muted)">الجسم بيبني العضل وقت الراحة — لا تتجاوزه!</p>
+      </div>`;
+    return;
+  }
+  let rows='';
+  plan.exercises.forEach(ex=>{
+    rows+=`<tr>
+      <td><strong>${ex.name}</strong></td>
+      <td><span class="ex-muscle">${ex.muscle}</span></td>
+      <td style="color:var(--gold);font-weight:700">${ex.sets}</td>
+      <td style="color:var(--gold);font-weight:700">${ex.reps}</td>
+      <td><button class="done-toggle" onclick="this.classList.toggle('checked');this.textContent=this.classList.contains('checked')?'✓':''"></button></td>
+    </tr>`;
+  });
+  container.innerHTML=`
+    <div class="card-title">${plan.day} — <span class="gold-txt">${plan.type}</span></div>
+    <div class="workout-section">
+      <div class="workout-section-title">التمارين</div>
+      <table class="exercise-table">
+        <thead><tr>
+          <th>التمرين</th><th>العضلة</th>
+          <th>السيتات</th><th>التكرارات</th><th>✓</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
+/* ══ CHECKIN ══ */
+function saveCheckIn(){
+  const user = getUser();
+  if(!user.checkIns) user.checkIns=[];
+  const entry={
+    date: new Date().toISOString().split('T')[0],
+    weight: parseFloat(document.getElementById('ciWeight').value)||null,
+    fat:    parseFloat(document.getElementById('ciFat').value)||null,
+    waist:  parseFloat(document.getElementById('ciWaist').value)||null,
+    hips:   parseFloat(document.getElementById('ciHips').value)||null,
+    chest:  parseFloat(document.getElementById('ciChest').value)||null,
+    arm:    parseFloat(document.getElementById('ciArm').value)||null,
+    note:   document.getElementById('ciNote').value,
+    energy: document.getElementById('ciEnergy').value,
+  };
+  if(!entry.weight){ showToast('⚠️ يرجى إدخال الوزن على الأقل'); return; }
+  user.checkIns.push(entry);
+  saveUser(user);
+  loadCheckInHistory(user);
+  loadOverview(user);
+  // Reset
+  ['ciWeight','ciFat','ciWaist','ciHips','ciChest','ciArm','ciNote'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('ciEnergy').value='';
+  showToast('✅ تم حفظ قياساتك بنجاح!');
+}
+
+function loadCheckInHistory(user){
+  const cont = document.getElementById('checkInHistory');
+  const list = (user.checkIns||[]).slice().reverse().slice(0,8);
+  if(!list.length){
+    cont.innerHTML=`<div class="empty-state"><span class="empty-icon">📋</span>لم تسجّل أي قياسات بعد.</div>`;
+    return;
+  }
+  cont.innerHTML='<div class="history-list">'+list.map((c,i)=>{
+    const prev=list[i+1];
+    const wChange=prev&&prev.weight&&c.weight?
+      `<span class="hi-change ${c.weight<=prev.weight?'up':'down'}">${c.weight<=prev.weight?'↓':'↑'} ${Math.abs(c.weight-prev.weight).toFixed(1)}كجم</span>`:'';
+    return `<div class="history-item">
+      <div class="hi-date">${c.date}</div>
+      <div class="hi-data">
+        ${c.weight?`<div class="hi-stat"><div class="hi-val">${c.weight}</div><div class="hi-lbl">كجم</div>${wChange}</div>`:''}
+        ${c.waist?`<div class="hi-stat"><div class="hi-val">${c.waist}</div><div class="hi-lbl">خصر</div></div>`:''}
+        ${c.hips?`<div class="hi-stat"><div class="hi-val">${c.hips}</div><div class="hi-lbl">أرداف</div></div>`:''}
+        ${c.fat?`<div class="hi-stat"><div class="hi-val">${c.fat}%</div><div class="hi-lbl">دهون</div></div>`:''}
+      </div>
+    </div>`;
+  }).join('')+'</div>';
+}
+
+/* ══ SETTINGS ══ */
+function fillSettings(user){
+  if(document.getElementById('setName'))  document.getElementById('setName').value  = user.name||'';
+  if(document.getElementById('setPhone')) document.getElementById('setPhone').value = user.phone||'';
+  if(document.getElementById('setHeight'))document.getElementById('setHeight').value= user.height||'';
+  if(document.getElementById('setAge'))   document.getElementById('setAge').value   = user.age||'';
+  if(document.getElementById('setGoal'))  document.getElementById('setGoal').value  = user.goal||'';
+  if(document.getElementById('setEmail')) document.getElementById('setEmail').textContent = user.email||'—';
+  if(document.getElementById('joinDate')) document.getElementById('joinDate').textContent = user.joinDate||'—';
+  if(document.getElementById('totalCheckins')) document.getElementById('totalCheckins').textContent = (user.checkIns||[]).length;
+}
+function saveSettings(){
+  const user=getUser();
+  user.name   = document.getElementById('setName').value;
+  user.phone  = document.getElementById('setPhone').value;
+  user.height = parseFloat(document.getElementById('setHeight').value)||null;
+  user.age    = parseInt(document.getElementById('setAge').value)||null;
+  user.goal   = document.getElementById('setGoal').value;
+  saveUser(user);
+  document.getElementById('sideName').textContent=user.name;
+  showToast('✅ تم حفظ الإعدادات');
+}
+
+/* ══ NAV ══ */
+function showSection(id){
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  event&&event.currentTarget&&event.currentTarget.classList.add('active');
+}
+function doLogout(){
+  localStorage.removeItem('jf_session');
+  window.location.href='login.html';
+}
+function mobileNav(id, el){
+  showSection(id);
+  document.querySelectorAll('.mob-nav-item').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ══ TOAST ══ */
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+</script>
+</body>
+</html>

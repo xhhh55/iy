@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JMMY FIT — كوتش أحمد جمال</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════
+   ROOT
+══════════════════════════════════ */
+:root{
+  --black:#030303;
+  --dark:#0A0A0A;
+  --card:#0F0F0F;
+  --card2:#141414;
+  --card3:#1A1A1A;
+  --gold:#C9A84C;
+  --gold-lt:#F2D060;
+  --gold-dk:#7A5F20;
+  --gb:rgba(201,168,76,.15);
+  --glow:rgba(201,168,76,.25);
+  --white:#F5F0E8;
+  --muted:rgba(245,240,232,.48);
+  --muted2:rgba(245,240,232,.18);
+  --border:rgba(245,240,232,.07);
+  --gold-border:rgba(201,168,76,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:none;
+}
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:1px}
+
+/* Grain */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:9990;
+  pointer-events:none;opacity:.45;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* ══════════════════════════════════
+   CURSOR
+══════════════════════════════════ */
+.cursor{
+  position:fixed;width:8px;height:8px;
+  background:var(--gold);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .15s,height .15s,opacity .2s;
+}
+.cursor-ring{
+  position:fixed;width:30px;height:30px;
+  border:1px solid var(--gold-border);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:all .1s ease;
+}
+
+/* ══════════════════════════════════
+   REVEAL
+══════════════════════════════════ */
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .75s ease, transform .75s ease;
+}
+.reveal.on{opacity:1;transform:translateY(0)}
+.reveal-left{
+  opacity:0;transform:translateX(-28px);
+  transition:opacity .75s ease, transform .75s ease;
+}
+.reveal-left.on{opacity:1;transform:translateX(0)}
+.reveal-right{
+  opacity:0;transform:translateX(28px);
+  transition:opacity .75s ease, transform .75s ease;
+}
+.reveal-right.on{opacity:1;transform:translateX(0)}
+
+/* ══════════════════════════════════
+   NAV
+══════════════════════════════════ */
+nav{
+  position:fixed;top:0;width:100%;z-index:1000;
+  padding:22px 56px;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:padding .4s, background .4s;
+}
+nav.scrolled{
+  padding:14px 56px;
+  background:rgba(3,3,3,.95);
+  border-bottom:1px solid var(--gold-border);
+  backdrop-filter:blur(24px);
+}
+.logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;letter-spacing:7px;
+  color:var(--white);text-decoration:none;
+}
+.logo-dot{color:var(--gold)}
+.nav-mid{display:flex;gap:32px;list-style:none}
+.nav-mid a{
+  color:var(--muted);font-size:11px;font-weight:700;
+  letter-spacing:2px;text-decoration:none;
+  text-transform:uppercase;transition:color .3s;
+  position:relative;
+}
+.nav-mid a::after{
+  content:'';position:absolute;bottom:-3px;right:0;
+  width:0;height:1px;background:var(--gold);transition:width .3s;
+}
+.nav-mid a:hover{color:var(--white)}
+.nav-mid a:hover::after{width:100%}
+.nav-btn{
+  background:transparent;
+  border:1px solid var(--gold-border);
+  color:var(--gold);padding:9px 22px;
+  border-radius:2px;font-family:'Cairo',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:.5px;
+  cursor:pointer;text-decoration:none;
+  transition:all .3s;
+}
+.nav-btn:hover{background:var(--gold);color:var(--black)}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;cursor:pointer;padding:4px;
+}
+.hamburger span{
+  width:22px;height:1.5px;
+  background:var(--white);display:block;transition:all .3s;
+}
+
+/* ══════════════════════════════════
+   HERO
+══════════════════════════════════ */
+.hero{
+  min-height:100svh;position:relative;
+  display:grid;grid-template-columns:1fr 380px;
+  align-items:center;gap:60px;
+  padding:0 56px;overflow:hidden;
+}
+
+/* Orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.orb-a{
+  width:480px;height:480px;top:-80px;left:-120px;
+  background:radial-gradient(circle,rgba(201,168,76,.1) 0%,transparent 70%);
+  animation:drift 14s ease-in-out infinite;
+}
+.orb-b{
+  width:360px;height:360px;bottom:-60px;right:60px;
+  background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 70%);
+  animation:drift 18s ease-in-out infinite reverse;
+}
+@keyframes drift{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(24px,-18px) scale(1.05)}
+  66%{transform:translate(-18px,22px) scale(.97)}
+}
+
+/* Grid bg */
+.hero-mesh{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,76,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,.035) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 80% 90% at 65% 50%,black,transparent);
+  -webkit-mask-image:radial-gradient(ellipse 80% 90% at 65% 50%,black,transparent);
+}
+
+/* Watermark */
+.hero-wm{
+  position:absolute;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(100px,16vw,220px);
+  color:rgba(201,168,76,.025);letter-spacing:12px;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  white-space:nowrap;pointer-events:none;user-select:none;
+}
+
+.hero-content{position:relative;z-index:2;padding-top:80px}
+
+.h-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-bottom:26px;
+  animation:fadeUp .8s .1s both;
+}
+.h-eline{width:30px;height:1px;background:var(--gold)}
+.h-etxt{
+  font-size:10px;font-weight:700;letter-spacing:5px;
+  color:var(--gold);text-transform:uppercase;
+}
+
+.h-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(68px,9.5vw,148px);
+  line-height:.88;letter-spacing:2px;
+  margin-bottom:20px;
+  animation:fadeUp .8s .25s both;
+}
+.h-name .n1{display:block;color:var(--white)}
+.h-name .n2{
+  display:block;
+  background:linear-gradient(120deg,var(--gold-lt) 0%,var(--gold) 50%,var(--gold-dk) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;background-size:200% 100%;
+  animation:fadeUp .8s .25s both, shimmer 4s 1s linear infinite;
+}
+@keyframes shimmer{
+  0%{background-position:200% 0}100%{background-position:-200% 0}
+}
+
+.h-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(15px,1.6vw,20px);
+  font-style:italic;color:var(--muted);
+  line-height:1.65;margin-bottom:28px;
+  animation:fadeUp .8s .4s both;
+}
+
+.h-rule{
+  width:48px;height:1px;
+  background:linear-gradient(to left,transparent,var(--gold));
+  margin-bottom:24px;
+  animation:fadeUp .8s .45s both;
+}
+
+.h-desc{
+  font-size:14px;color:var(--muted);line-height:2;
+  max-width:440px;margin-bottom:44px;
+  animation:fadeUp .8s .55s both;
+}
+
+.h-btns{
+  display:flex;gap:14px;flex-wrap:wrap;
+  animation:fadeUp .8s .7s both;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(28px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Buttons global */
+.btn-gold{
+  background:var(--gold);color:var(--black);
+  padding:14px 36px;border-radius:2px;
+  font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;
+  border:none;cursor:pointer;text-decoration:none;display:inline-block;
+  letter-spacing:.5px;transition:all .3s;
+}
+.btn-gold:hover{background:var(--gold-lt);transform:translateY(-3px);box-shadow:0 12px 40px var(--glow)}
+.btn-ghost{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--muted);
+  padding:13px 36px;border-radius:2px;
+  font-family:'Cairo',sans-serif;font-size:14px;font-weight:600;
+  cursor:pointer;text-decoration:none;display:inline-block;
+  transition:all .3s;
+}
+.btn-ghost:hover{border-color:var(--gold-border);color:var(--white);transform:translateY(-3px)}
+
+/* Hero right */
+.hero-visual{position:relative;z-index:2;padding-top:80px;animation:fadeUp .9s .3s both}
+.hero-frame{
+  width:100%;aspect-ratio:2/3;
+  border:1px solid var(--gold-border);border-radius:6px;
+  overflow:hidden;position:relative;background:var(--card);
+}
+.hero-frame img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.hero-frame::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:38%;
+  background:linear-gradient(to top,rgba(3,3,3,.95),transparent);
+}
+.hero-frame-tag{
+  position:absolute;bottom:14px;z-index:2;
+  width:100%;text-align:center;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:10px;letter-spacing:5px;color:var(--gold);
+}
+/* Gold line top */
+.hero-frame::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;z-index:2;
+  background:linear-gradient(to right,transparent,var(--gold),transparent);
+}
+.pill{
+  position:absolute;
+  background:rgba(10,10,10,.92);
+  border:1px solid var(--gold-border);
+  border-radius:8px;padding:12px 16px;
+  backdrop-filter:blur(16px);
+  animation:float 4s ease-in-out infinite;
+}
+.pill-a{top:28px;right:-44px;animation-delay:0s}
+.pill-b{bottom:72px;left:-52px;animation-delay:2s}
+@keyframes float{
+  0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}
+}
+.pill-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:26px;color:var(--gold);line-height:1;
+}
+.pill-lbl{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:2px}
+
+/* Corner accent */
+.ca{position:absolute;width:16px;height:16px;border-color:var(--gold);border-style:solid}
+.ca-tl{top:-1px;right:-1px;border-width:2px 0 0 2px;border-right:none;border-bottom:none}
+.ca-br{bottom:-1px;left:-1px;border-width:0 2px 2px 0;border-top:none;border-left:none}
+
+/* Hero bottom bar */
+.hero-foot{
+  position:absolute;bottom:28px;left:56px;right:56px;
+  display:flex;justify-content:space-between;align-items:center;
+  z-index:3;opacity:0;animation:fadeUp .8s 1s both;
+}
+.scroll-ind{
+  display:flex;align-items:center;gap:10px;
+  font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;
+}
+.scroll-bar{width:36px;height:1px;background:var(--gold-border);position:relative;overflow:hidden}
+.scroll-bar::after{
+  content:'';position:absolute;top:0;right:0;width:14px;height:1px;background:var(--gold);
+  animation:slide 2s ease infinite;
+}
+@keyframes slide{from{transform:translateX(40px)}to{transform:translateX(-40px)}}
+.social-row{display:flex;align-items:center;gap:14px;font-size:11px;color:var(--muted)}
+.s-a{color:var(--muted);text-decoration:none;font-size:11px;letter-spacing:1px;transition:color .3s}
+.s-a:hover{color:var(--gold)}
+
+/* ══════════════════════════════════
+   TICKER
+══════════════════════════════════ */
+.ticker{
+  background:var(--gold);
+  padding:14px 0;overflow:hidden;
+  border-top:1px solid var(--gold-dk);
+  border-bottom:1px solid var(--gold-dk);
+}
+.ticker-track{
+  display:flex;width:max-content;
+  animation:ticker 20s linear infinite;
+}
+.ticker-item{
+  display:inline-flex;align-items:center;gap:28px;
+  padding:0 36px;white-space:nowrap;
+}
+.ticker-item span{
+  font-size:11px;font-weight:800;letter-spacing:4px;
+  color:var(--black);text-transform:uppercase;
+}
+.ticker-dot{
+  width:5px;height:5px;background:rgba(0,0,0,.3);border-radius:50%;
+}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══════════════════════════════════
+   SECTION SHARED
+══════════════════════════════════ */
+.sec-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-bottom:16px;
+}
+.sec-tag-line{width:28px;height:1px;background:var(--gold)}
+.sec-tag-txt{
+  font-size:10px;font-weight:700;letter-spacing:5px;
+  color:var(--gold);text-transform:uppercase;
+}
+.sec-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(40px,5.5vw,72px);
+  line-height:.95;letter-spacing:2px;margin-bottom:12px;
+}
+.gold-txt{
+  background:linear-gradient(120deg,var(--gold-lt),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.sec-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-style:italic;color:var(--muted);
+}
+
+/* ══════════════════════════════════
+   ABOUT — 2026 BENTO
+══════════════════════════════════ */
+.about{
+  padding:110px 56px;
+  background:var(--dark);
+  position:relative;overflow:hidden;
+}
+.about-wm{
+  position:absolute;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(120px,18vw,280px);
+  color:rgba(201,168,76,.022);letter-spacing:10px;
+  bottom:-20px;left:-10px;pointer-events:none;user-select:none;
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;align-items:start;
+  position:relative;z-index:1;
+}
+/* Left — photo + mini stats */
+.about-left{display:flex;flex-direction:column;gap:16px}
+.about-main-img{
+  width:100%;aspect-ratio:4/5;
+  border:1px solid var(--gold-border);border-radius:6px;
+  overflow:hidden;position:relative;background:var(--card);
+}
+.about-main-img img{width:100%;height:100%;object-fit:cover;display:block}
+.about-main-img::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:40%;
+  background:linear-gradient(to top,var(--dark),transparent);
+}
+.about-mini-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about-mini-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:6px;padding:20px;
+  transition:border-color .3s;
+}
+.about-mini-card:hover{border-color:var(--gold-border)}
+.mini-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:38px;color:var(--gold);line-height:1;
+}
+.mini-lbl{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+/* Cert image card */
+.about-cert-img{
+  border:1px solid var(--gold-border);
+  border-radius:6px;overflow:hidden;
+  aspect-ratio:16/7;
+}
+.about-cert-img img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9}
+
+/* Right — content */
+.about-right{padding-top:8px}
+.about-body{
+  font-size:14px;color:var(--muted);line-height:2;
+  margin-bottom:36px;
+}
+.about-gold-rule{
+  width:44px;height:1px;
+  background:linear-gradient(to right,var(--gold),transparent);
+  margin-bottom:28px;
+}
+.cert-list{display:flex;flex-direction:column;gap:10px;margin-bottom:36px}
+.cert-row{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 18px;
+  background:var(--card);
+  border:1px solid var(--border);border-radius:6px;
+  transition:all .3s;
+}
+.cert-row:hover{border-color:var(--gold-border);background:var(--card2)}
+.cert-icon{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--gb);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.cert-icon-dot{width:8px;height:8px;background:var(--gold);border-radius:50%}
+.cert-txt{font-size:13px;font-weight:600;color:var(--white)}
+.cert-badge{
+  margin-right:auto;
+  font-size:9px;font-weight:700;letter-spacing:2px;
+  color:var(--gold);background:var(--gb);
+  padding:3px 8px;border-radius:2px;
+}
+.cert-photos-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  margin-bottom:32px;
+}
+.cert-photo{
+  border:1px solid var(--gold-border);border-radius:6px;
+  overflow:hidden;aspect-ratio:4/3;
+}
+.cert-photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ══════════════════════════════════
+   PROGRAMS — BENTO GRID
+══════════════════════════════════ */
+.programs{
+  padding:110px 56px;
+  background:var(--black);
+  position:relative;
+}
+.programs-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(rgba(3,3,3,.88),rgba(3,3,3,.88)),
+    url('5406581570845478845.jpg') center/cover no-repeat;
+  background-attachment:scroll;
+}
+.programs-inner{position:relative;z-index:1}
+.programs-head{
+  display:flex;justify-content:space-between;
+  align-items:flex-end;margin-bottom:48px;
+}
+/* Bento grid */
+.bento{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:auto;
+  gap:2px;
+}
+.bento-card{
+  background:var(--card);
+  padding:36px 32px;position:relative;
+  overflow:hidden;transition:background .4s;cursor:pointer;
+}
+.bento-card:hover{background:var(--card2)}
+/* Top gold line on hover */
+.bento-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:1px;
+  background:transparent;transition:background .4s;
+}
+.bento-card:hover::before,.bento-card.featured::before{background:var(--gold)}
+.bento-card.featured{background:var(--card2)}
+.bento-card.featured::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(201,168,76,.05),transparent);
+  pointer-events:none;
+}
+/* Spanning card */
+.bento-card.span2{grid-column:span 2}
+
+.bc-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:72px;
+  color:rgba(201,168,76,.06);
+  line-height:1;margin-bottom:12px;
+  transition:color .4s;
+}
+.bento-card:hover .bc-num,.bento-card.featured .bc-num{color:rgba(201,168,76,.14)}
+.bc-badge{
+  position:absolute;top:18px;left:18px;
+  background:var(--gold);color:var(--black);
+  font-size:9px;font-weight:800;letter-spacing:2px;
+  padding:4px 10px;border-radius:2px;text-transform:uppercase;
+}
+.bc-icon{font-size:26px;margin-bottom:14px;display:block}
+.bc-title{font-size:18px;font-weight:800;color:var(--white);margin-bottom:8px}
+.bc-desc{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:22px}
+.bc-features{list-style:none;margin-bottom:24px}
+.bc-features li{
+  font-size:12px;color:var(--muted);
+  padding:5px 0;
+  display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid rgba(201,168,76,.05);
+}
+.bc-features li:last-child{border-bottom:none}
+.bc-dot{width:4px;height:4px;background:var(--gold);border-radius:50%;flex-shrink:0}
+.bc-price{display:flex;align-items:baseline;gap:8px;margin-bottom:16px}
+.bc-old{font-size:12px;color:var(--muted2);text-decoration:line-through}
+.bc-new{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:42px;color:var(--gold);line-height:1;
+}
+.bc-cur{font-size:12px;color:var(--muted)}
+.bc-btn{
+  width:100%;padding:12px;
+  background:transparent;
+  border:1px solid var(--gold-border);
+  border-radius:2px;color:var(--gold);
+  font-family:'Cairo',sans-serif;
+  font-size:12px;font-weight:700;
+  cursor:pointer;letter-spacing:1px;
+  transition:all .3s;position:relative;z-index:1;
+}
+.bc-btn:hover,.bento-card.featured .bc-btn{background:var(--gold);color:var(--black)}
+/* Stats bento card */
+.bento-stat{
+  background:var(--card);padding:36px 32px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  border:none;
+}
+.bento-stat-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(48px,6vw,80px);
+  background:linear-gradient(120deg,var(--gold-lt),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  line-height:1;
+}
+.bento-stat-lbl{font-size:13px;color:var(--muted);margin-top:8px}
+/* Training images strip */
+.prog-img-strip{
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px;
+}
+.prog-img-strip img{
+  width:100%;height:200px;object-fit:cover;display:block;opacity:.75;
+  transition:opacity .4s;
+}
+.prog-img-strip img:hover{opacity:1}
+
+/* ══════════════════════════════════
+   RESULTS
+══════════════════════════════════ */
+.results{
+  padding:110px 56px;
+  background:var(--dark);
+}
+.results-head{text-align:center;margin-bottom:64px}
+.results-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+.result-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:8px;overflow:hidden;
+  transition:all .4s;cursor:pointer;
+}
+.result-card:hover{
+  border-color:var(--gold-border);
+  transform:translateY(-8px);
+  box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 30px var(--glow);
+}
+.r-stat-big{
+  font-family:'Bebas Neue',sans-serif;font-size:64px;color:var(--gold);
+  line-height:1;z-index:1;position:relative;
+}
+.r-stat-unit{font-size:14px;color:var(--muted);z-index:1;position:relative;letter-spacing:1px}
+.r-weeks{
+  position:absolute;bottom:12px;left:12px;
+  font-size:10px;font-weight:700;letter-spacing:2px;
+  color:var(--muted);background:rgba(0,0,0,.5);
+  padding:3px 8px;border-radius:2px;
+}
+.result-img{
+  height:180px;
+  background:linear-gradient(135deg,var(--card2),var(--card3));
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;font-size:50px;position:relative;
+}
+.result-label{
+  position:absolute;bottom:10px;left:10px;
+  background:var(--gold);color:var(--black);
+  font-size:9px;font-weight:800;
+  letter-spacing:2px;padding:3px 8px;border-radius:2px;
+}
+.result-body{padding:16px 18px}
+.result-name{font-size:14px;font-weight:700;color:var(--white);margin-bottom:4px}
+.result-detail{font-size:12px;color:var(--gold);font-weight:600}
+
+/* ══════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════ */
+.testimonials{
+  padding:110px 56px;
+  background:var(--black);
+}
+.testi-head{text-align:center;margin-bottom:64px}
+.testi-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.testi-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:8px;padding:32px;
+  position:relative;transition:all .35s;
+}
+.testi-card:hover{
+  border-color:var(--gold-border);
+  transform:translateY(-5px);
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+.testi-q{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:80px;color:rgba(201,168,76,.08);
+  line-height:.7;position:absolute;top:18px;left:22px;
+}
+.testi-stars{color:var(--gold);font-size:13px;letter-spacing:5px;margin-bottom:16px}
+.testi-txt{
+  font-size:14px;color:var(--muted);
+  line-height:1.95;margin-bottom:26px;
+}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-av{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dk));
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:700;color:var(--black);flex-shrink:0;
+}
+.testi-info strong{font-size:14px;color:var(--white);display:block}
+.testi-info span{font-size:11px;color:var(--muted)}
+
+/* ══════════════════════════════════
+   BOOKS
+══════════════════════════════════ */
+.books{
+  padding:110px 56px;
+  background:var(--dark);
+}
+.books-head{margin-bottom:56px}
+.books-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.book-card{
+  background:var(--card);
+  border:1px solid var(--gold-border);
+  border-radius:8px;padding:36px;
+  display:flex;gap:28px;align-items:center;
+  position:relative;overflow:hidden;
+  transition:all .35s;
+}
+.book-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:1px;
+  background:linear-gradient(to right,transparent,var(--gold),transparent);
+}
+.book-card:hover{
+  border-color:rgba(201,168,76,.45);
+  transform:translateY(-5px);
+  box-shadow:0 24px 60px rgba(0,0,0,.35);
+}
+.book-badge{
+  display:inline-block;font-size:9px;font-weight:700;letter-spacing:2px;
+  color:var(--gold);background:var(--gb);border:1px solid var(--gold-border);
+  padding:3px 10px;border-radius:2px;text-transform:uppercase;margin-bottom:10px;
+}
+.book-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.book-tag{font-size:11px;color:var(--muted);background:var(--card2);border:1px solid var(--border);padding:3px 10px;border-radius:2px}
+.book-cover{
+  width:100px;height:140px;border-radius:4px;
+  flex-shrink:0;
+  position:relative;overflow:hidden;
+  box-shadow:4px 4px 16px rgba(0,0,0,.5);
+}
+.book-spine{
+  position:absolute;top:0;right:0;width:10px;height:100%;
+  background:rgba(0,0,0,.3);
+}
+.book-front{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:10px 6px;gap:4px;
+}
+.book-logo{font-family:'Bebas Neue',sans-serif;font-size:9px;letter-spacing:3px;color:rgba(255,255,255,.4);text-align:center;line-height:1.1}
+.book-front-icon{font-size:22px}
+.book-front-title{font-size:11px;font-weight:800;color:#fff;text-align:center;line-height:1.2}
+.book-front-sub{font-size:9px;color:rgba(255,255,255,.5);letter-spacing:1px}
+.book-c1{background:linear-gradient(160deg,#0d2010,#1a3a1a);border:1px solid rgba(80,160,80,.25)}
+.book-c2{background:linear-gradient(160deg,#100d20,#1a1a3a);border:1px solid rgba(80,80,200,.25)}
+.book-info h3{font-size:18px;font-weight:800;color:var(--white);margin-bottom:8px}
+.book-info p{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:18px}
+.book-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:18px}
+.book-old{font-size:12px;color:var(--muted2);text-decoration:line-through}
+.book-new{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:32px;color:var(--gold);
+}
+
+/* ══════════════════════════════════
+   CTA
+══════════════════════════════════ */
+.cta{
+  padding:140px 56px;
+  background:var(--card);
+  text-align:center;position:relative;overflow:hidden;
+}
+.cta-orb-a{
+  position:absolute;width:600px;height:600px;
+  border-radius:50%;filter:blur(100px);
+  background:radial-gradient(circle,rgba(201,168,76,.07),transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.cta-wm{
+  position:absolute;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(100px,16vw,220px);
+  color:rgba(201,168,76,.025);letter-spacing:20px;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  white-space:nowrap;pointer-events:none;user-select:none;
+}
+.cta-inner{position:relative;z-index:1}
+.cta-eyebrow{
+  display:inline-flex;align-items:center;gap:16px;
+  margin-bottom:20px;
+}
+.cta-eyebrow::before,.cta-eyebrow::after{
+  content:'';width:44px;height:1px;background:var(--gold);
+}
+.cta-eyebrow span{
+  font-size:10px;letter-spacing:5px;color:var(--gold);
+  font-weight:700;text-transform:uppercase;
+}
+.cta-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(48px,7vw,100px);
+  line-height:.92;letter-spacing:3px;
+  margin-bottom:20px;
+}
+.cta-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-style:italic;
+  color:var(--muted);margin-bottom:56px;
+}
+.cta-btns{
+  display:flex;justify-content:center;gap:16px;flex-wrap:wrap;
+}
+.wa-btn{
+  display:inline-flex;align-items:center;gap:12px;
+  background:#22C55E;color:#fff;
+  padding:15px 38px;border-radius:2px;
+  font-family:'Cairo',sans-serif;
+  font-size:15px;font-weight:700;
+  cursor:pointer;border:none;text-decoration:none;
+  box-shadow:0 8px 40px rgba(34,197,94,.25);
+  transition:all .3s;
+}
+.wa-btn:hover{transform:translateY(-4px);box-shadow:0 16px 50px rgba(34,197,94,.4)}
+
+/* ══════════════════════════════════
+   FOOTER
+══════════════════════════════════ */
+footer{
+  background:var(--black);
+  padding:64px 56px 28px;
+  border-top:1px solid var(--gold-border);
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:56px;margin-bottom:56px;
+}
+.footer-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:30px;letter-spacing:6px;
+  color:var(--white);text-decoration:none;
+  display:block;margin-bottom:16px;
+}
+.footer-logo span{color:var(--gold)}
+.footer-about{font-size:13px;color:var(--muted);line-height:1.9;max-width:280px;margin-bottom:22px}
+.footer-socials{display:flex;gap:10px}
+.f-s{
+  width:38px;height:38px;
+  border:1px solid var(--gold-border);border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;cursor:pointer;
+  transition:all .3s;color:var(--muted);text-decoration:none;
+}
+.f-s:hover{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.footer-col-h{
+  font-size:10px;font-weight:700;letter-spacing:3px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:20px;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:11px}
+.footer-links a{
+  font-size:13px;color:var(--muted);text-decoration:none;
+  transition:color .3s;display:flex;align-items:center;gap:8px;
+}
+.footer-links a::before{content:'—';color:var(--gold-border);font-size:9px;transition:color .3s}
+.footer-links a:hover{color:var(--white)}
+.footer-links a:hover::before{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid var(--border);
+  padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;color:var(--muted2);
+}
+
+/* ══════════════════════════════════
+   FLOATING WA
+══════════════════════════════════ */
+.float-wa{
+  position:fixed;bottom:28px;left:28px;
+  width:54px;height:54px;
+  background:#22C55E;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;cursor:pointer;z-index:900;
+  box-shadow:0 4px 24px rgba(34,197,94,.35);
+  transition:all .3s;text-decoration:none;
+}
+.float-wa:hover{transform:scale(1.1) rotate(-8deg);box-shadow:0 8px 40px rgba(34,197,94,.5)}
+
+/* ══════════════════════════════════
+   PAYMENT MODAL
+══════════════════════════════════ */
+.pay-modal{
+  position:fixed;inset:0;z-index:9500;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.pay-modal.open{display:flex}
+.pay-overlay{
+  position:absolute;inset:0;
+  background:rgba(0,0,0,.85);backdrop-filter:blur(10px);
+}
+.pay-box{
+  position:relative;z-index:1;
+  background:var(--card2);
+  border:1px solid var(--gold-border);
+  border-radius:12px;padding:40px 36px 32px;
+  width:100%;max-width:420px;
+  box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 60px rgba(201,168,76,.08);
+  animation:payUp .3s ease;
+}
+@keyframes payUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.pay-close{
+  position:absolute;top:14px;left:14px;
+  width:30px;height:30px;border-radius:50%;
+  background:rgba(245,240,232,.05);border:none;
+  color:var(--muted);font-size:15px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.pay-close:hover{background:var(--gb);color:var(--gold)}
+.pay-eyebrow{
+  font-size:10px;font-weight:700;letter-spacing:4px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:10px;
+}
+.pay-title{font-size:18px;font-weight:800;color:var(--white);margin-bottom:14px;line-height:1.3}
+.pay-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:22px}
+.pay-price-old{font-size:13px;color:var(--muted2);text-decoration:line-through}
+.pay-price-new{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:42px;color:var(--gold);line-height:1;
+}
+.pay-price-cur{font-size:14px;color:var(--muted)}
+.pay-divider{height:1px;background:var(--gold-border);margin-bottom:20px}
+.pay-sub{font-size:12px;color:var(--muted);text-align:center;margin-bottom:18px;letter-spacing:.5px}
+.pay-methods{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+#paypal-button-container{min-height:48px;border-radius:6px;overflow:hidden}
+.paymob-btn{
+  width:100%;padding:13px 20px;
+  background:linear-gradient(135deg,#0f2a5e,#1a3a7e);
+  border:1px solid rgba(50,100,220,.35);
+  border-radius:6px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  transition:all .3s;color:#fff;font-family:'Cairo',sans-serif;
+}
+.paymob-btn:hover{background:linear-gradient(135deg,#163480,#1e449a);transform:translateY(-2px)}
+.paymob-btn-text{display:flex;flex-direction:column;align-items:center}
+.paymob-btn-main{font-size:14px;font-weight:700}
+.paymob-btn-sub{font-size:10px;color:rgba(255,255,255,.5);margin-top:1px}
+.paymob-logo{font-size:22px}
+.pay-secure{
+  font-size:11px;color:var(--muted2);
+  text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.pay-success{text-align:center;padding:16px 0;display:none}
+.pay-success-icon{font-size:56px;display:block;margin-bottom:14px}
+.pay-success-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:28px;color:var(--gold);letter-spacing:2px;margin-bottom:10px;
+}
+.pay-success-text{font-size:14px;color:var(--muted);line-height:1.9}
+.pay-success-close{
+  margin-top:22px;padding:12px 32px;
+  background:var(--gold);color:var(--black);
+  border:none;border-radius:2px;
+  font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:opacity .2s;
+}
+.pay-success-close:hover{opacity:.85}
+
+/* ══════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════ */
+/* ══════════════════════════════════
+   TABLET (≤1024px) — نفس التصميم
+══════════════════════════════════ */
+@media(max-width:1024px){
+  nav{padding:14px 28px}
+  nav.scrolled{padding:10px 28px}
+
+  /* Hero — محافظ على العمودين */
+  .hero{grid-template-columns:1fr 300px;gap:28px;padding:0 28px}
+  .hero-visual{display:block}
+  .hero-content{padding-top:100px;padding-bottom:48px}
+  .pill-a{right:-28px}
+  .pill-b{left:-28px}
+
+  /* About — محافظ على العمودين */
+  .about{padding:80px 28px}
+  .about-grid{grid-template-columns:1fr 1fr;gap:28px}
+
+  /* Programs */
+  .programs{padding:80px 28px}
+  .bento{grid-template-columns:1fr 1fr}
+  .bento-card.span2{grid-column:span 2}
+  .prog-img-strip{grid-template-columns:1fr 1fr}
+
+  /* Sections */
+  .results{padding:80px 28px}
+  .results-grid{grid-template-columns:repeat(2,1fr)}
+  .testimonials{padding:80px 28px}
+  .testi-grid{grid-template-columns:1fr 1fr}
+  .books{padding:80px 28px}
+  .books-grid{grid-template-columns:1fr 1fr}
+  .cta{padding:100px 28px}
+  footer{padding:48px 28px 20px}
+  .footer-grid{grid-template-columns:1fr 1fr 1fr}
+}
+
+/* ══════════════════════════════════
+   MOBILE (≤768px) — نفس التصميم مصغّر
+══════════════════════════════════ */
+@media(max-width:768px){
+  body{cursor:auto;font-size:14px}
+  .cursor,.cursor-ring{display:none}
+
+  /* NAV */
+  nav{padding:12px 16px}
+  nav.scrolled{padding:10px 16px}
+  .nav-mid{display:none}
+  .nav-btn:first-of-type{display:none}
+  .hamburger{display:flex}
+  .logo{font-size:18px;letter-spacing:5px}
+
+  /* HERO — نفس layout بس أصغر */
+  .hero{
+    grid-template-columns:1fr 190px;
+    gap:16px;padding:0 16px;
+    min-height:100svh;
+  }
+  .hero-content{padding-top:88px;padding-bottom:40px}
+  .h-name{font-size:clamp(48px,11vw,80px)}
+  .h-quote{font-size:13px}
+  .h-desc{font-size:12px;margin-bottom:28px}
+  .h-btns{gap:8px}
+  .btn-gold,.btn-ghost{padding:10px 20px;font-size:12px}
+  .hero-visual{display:block}
+  .pill-a{right:-14px;padding:8px 12px}
+  .pill-b{left:-14px;padding:8px 12px}
+  .pill-num{font-size:20px}
+  .pill-lbl{font-size:9px}
+  .hero-foot{left:16px;right:16px;bottom:16px}
+  .social-row{display:none}
+
+  /* TICKER */
+  .ticker-item span{font-size:9px;letter-spacing:2px}
+  .ticker-item{padding:0 20px;gap:18px}
+
+  /* ABOUT — نفس layout */
+  .about{padding:60px 16px}
+  .about-grid{grid-template-columns:1fr 1fr;gap:16px}
+  .about-mini-row{grid-template-columns:1fr 1fr}
+  .mini-num{font-size:28px}
+  .cert-list{gap:6px}
+  .cert-row{padding:10px 12px}
+  .cert-txt{font-size:11px}
+  .cert-photos-row{grid-template-columns:1fr 1fr}
+  .about-cert-img{display:block}
+  .about-body{font-size:12px}
+  .sec-title{font-size:clamp(28px,6vw,52px)}
+
+  /* PROGRAMS — 2 عمود */
+  .programs{padding:60px 16px}
+  .programs-head{flex-direction:row;flex-wrap:wrap;gap:12px}
+  .bento{grid-template-columns:1fr 1fr;gap:2px}
+  .bento-card{padding:20px 16px}
+  .bento-card.span2{grid-column:span 2}
+  .bc-num{font-size:48px}
+  .bc-title{font-size:14px}
+  .bc-desc{font-size:11px}
+  .bc-new{font-size:32px}
+  .bc-btn{font-size:11px;padding:10px}
+  .prog-img-strip{grid-template-columns:1fr 1fr}
+  .prog-img-strip img{height:140px}
+
+  /* RESULTS — 2 عمود */
+  .results{padding:60px 16px}
+  .results-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .r-stat-big{font-size:48px}
+  .result-body{padding:12px 14px}
+  .result-name{font-size:13px}
+
+  /* TESTIMONIALS — 2 عمود */
+  .testimonials{padding:60px 16px}
+  .testi-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .testi-card{padding:20px 16px}
+  .testi-txt{font-size:12px}
+  .testi-q{font-size:56px}
+
+  /* BOOKS — 2 عمود */
+  .books{padding:60px 16px}
+  .books-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .book-card{flex-direction:column;padding:20px 16px;gap:14px;align-items:center;text-align:center}
+  .book-cover{width:72px;height:100px}
+  .book-front-title{font-size:9px}
+  .book-tags{justify-content:center}
+  .book-info h3{font-size:14px}
+  .book-info p{font-size:11px}
+
+  /* CTA */
+  .cta{padding:80px 16px}
+  .cta-title{font-size:clamp(36px,9vw,72px)}
+  .cta-btns{flex-direction:row;justify-content:center}
+
+  /* FOOTER */
+  footer{padding:40px 16px 20px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center;font-size:10px}
+
+  /* FLOAT WA */
+  .float-wa{bottom:16px;left:16px;width:46px;height:46px;font-size:20px}
+}
+
+/* ══════════════════════════════════
+   SMALL PHONE (≤420px)
+══════════════════════════════════ */
+@media(max-width:420px){
+  /* Hero */
+  .hero{grid-template-columns:1fr 150px;gap:10px;padding:0 12px}
+  .h-name{font-size:clamp(40px,13vw,64px)}
+  .hero-visual .hero-frame{border-radius:4px}
+  .pill-a,.pill-b{display:none}
+
+  /* About */
+  .about{padding:48px 12px}
+  .about-grid{grid-template-columns:1fr 1fr;gap:10px}
+
+  /* Programs */
+  .programs{padding:48px 12px}
+  .bento{grid-template-columns:1fr 1fr}
+  .bento-card{padding:16px 12px}
+  .bc-features{display:none}
+
+  /* Testi */
+  .testi-grid{grid-template-columns:1fr 1fr}
+  .testi-txt{font-size:11px;line-height:1.7}
+
+  /* Books */
+  .books-grid{grid-template-columns:1fr 1fr}
+  .book-info p{display:none}
+
+  /* Results */
+  .results-grid{grid-template-columns:1fr 1fr}
+
+  /* Footer */
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-about{display:none}
+  .footer-socials{margin-top:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ══ PAYMENT MODAL ══ -->
+<div class="pay-modal" id="payModal">
+  <div class="pay-overlay" onclick="closePayModal()"></div>
+  <div class="pay-box">
+    <button class="pay-close" onclick="closePayModal()">✕</button>
+    <div id="payContent">
+      <div class="pay-eyebrow">إتمام الحجز</div>
+      <div class="pay-title" id="payTitle">—</div>
+      <div class="pay-price-row">
+        <span class="pay-price-old" id="payOld"></span>
+        <span class="pay-price-new" id="payNew"></span>
+        <span class="pay-price-cur">ج.م</span>
+      </div>
+      <div class="pay-divider"></div>
+      <p class="pay-sub">اختار طريقة الدفع</p>
+      <div class="pay-methods">
+        <div id="paypal-button-container"></div>
+        <button class="paymob-btn" onclick="goPayMob()">
+          <span class="paymob-logo">💳</span>
+          <span class="paymob-btn-text">
+            <span class="paymob-btn-main">ادفع بـ PayMob</span>
+            <span class="paymob-btn-sub">فيزا · ماستركارد · فودافون كاش · محافظ</span>
+          </span>
+        </button>
+      </div>
+      <div class="pay-secure">🔒 الدفع آمن ومشفر بالكامل</div>
+    </div>
+    <div class="pay-success" id="paySuccess">
+      <span class="pay-success-icon">✅</span>
+      <div class="pay-success-title">تم الدفع بنجاح!</div>
+      <p class="pay-success-text">شكراً! سيتواصل معك كوتش أحمد جمال خلال ٢٤ ساعة لبدء رحلتك.</p>
+      <button class="pay-success-close" onclick="closePayModal()">حسناً</button>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/201XXXXXXXXX" class="float-wa" target="_blank">💬</a>
+
+<!-- ══ NAV ══ -->
+<nav id="navbar">
+  <a href="#" class="logo">JMMY<span class="logo-dot">.</span>FIT</a>
+  <ul class="nav-mid">
+    <li><a href="#about">الكوتش</a></li>
+    <li><a href="programs.html">البرامج</a></li>
+    <li><a href="exercises.html">التمارين</a></li>
+    <li><a href="calculator.html">الحاسبة</a></li>
+    <li><a href="#results">النتائج</a></li>
+  </ul>
+  <a href="login.html" class="nav-btn" style="margin-left:8px;margin-right:8px">دخول / حساب</a>
+  <a href="#cta" class="nav-btn">تواصل الآن</a>
+  <button class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="hero-mesh"></div>
+  <div class="hero-wm">AHMED GAMAL</div>
+
+  <div class="hero-content">
+    <div class="h-eyebrow">
+      <div class="h-eline"></div>
+      <span class="h-etxt">كوتش معتمد دولياً — 2026</span>
+    </div>
+    <h1 class="h-name">
+      <span class="n1">أحمد</span>
+      <span class="n2">جمال</span>
+    </h1>
+    <p class="h-quote">"مش بديكي السمكة،<br>بعلمك إزاي تصطادي"</p>
+    <div class="h-rule"></div>
+    <p class="h-desc">
+      كوتش رياضي وتغذوي معتمد دولياً متخصص في التحول الجسدي الكامل.
+      أكثر من ٥٠٠ عميل ناجح، برامج علمية مخصصة ١٠٠٪ لكل هدف.
+    </p>
+    <div class="h-btns">
+      <a href="#programs" class="btn-gold">اكتشف البرامج</a>
+      <a href="#results" class="btn-ghost">شوف النتايج</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-photo-wrap" style="position:relative">
+      <div class="ca ca-tl"></div>
+      <div class="ca ca-br"></div>
+      <div class="hero-frame">
+        <img src="5406581570845478895.jpg" alt="كوتش أحمد جمال">
+        <div class="hero-frame-tag">JMMY · FIT · COACH</div>
+      </div>
+      <div class="pill pill-a">
+        <div class="pill-num">500+</div>
+        <div class="pill-lbl">عميل ناجح</div>
+      </div>
+      <div class="pill pill-b">
+        <div class="pill-num">98%</div>
+        <div class="pill-lbl">نسبة النجاح</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-foot">
+    <div class="scroll-ind">
+      <div class="scroll-bar"></div>
+      <span>اسحب للأسفل</span>
+    </div>
+    <div class="social-row">
+      <!-- ← ضع رابط الإنستجرام هنا -->
+      <a href="https://instagram.com/jmmyfit" class="s-a" target="_blank">Instagram</a>
+      <span style="color:var(--gold-border)">·</span>
+      <a href="https://instagram.com/jmmyfit" class="s-a" target="_blank">@jmmyfit</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item"><div class="ticker-dot"></div><span>JMMY FIT</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Body Recomposition</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>كوتش أحمد جمال</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Fat Loss Expert</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Muscle Building</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>تغذية رياضية</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Online Coaching</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>نتائج مضمونة</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>JMMY FIT</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Body Recomposition</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>كوتش أحمد جمال</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Fat Loss Expert</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Muscle Building</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>تغذية رياضية</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>Online Coaching</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span>نتائج مضمونة</span></div>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section class="about" id="about">
+  <div class="about-wm">AHMED</div>
+  <div class="about-grid">
+
+    <!-- Left -->
+    <div class="about-left reveal-left">
+      <div class="about-main-img">
+        <img src="5406581570845478895.jpg" alt="كوتش في الجيم">
+      </div>
+      <div class="about-mini-row">
+        <div class="about-mini-card">
+          <div class="mini-num">500+</div>
+          <div class="mini-lbl">عميل ناجح في رحلة التحول</div>
+        </div>
+        <div class="about-mini-card">
+          <div class="mini-num">5+</div>
+          <div class="mini-lbl">سنوات من الخبرة المعتمدة</div>
+        </div>
+      </div>
+      <div class="about-cert-img">
+        <img src="5406581570845478844.jpg" alt="NASM Certifications">
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div class="about-right reveal-right">
+      <div class="sec-tag">
+        <div class="sec-tag-line"></div>
+        <span class="sec-tag-txt">عن الكوتش</span>
+      </div>
+      <h2 class="sec-title">أحمد<br><span class="gold-txt">جمال</span></h2>
+      <p class="sec-sub" style="margin-bottom:28px">خبرة معتمدة تقدر تثق فيها</p>
+      <div class="about-gold-rule"></div>
+      <p class="about-body">
+        كوتش رياضي وتغذوي متخصص في التحول الجسدي الكامل وإعادة تكوين الجسم.
+        حاصل على أعلى الشهادات الدولية في التدريب الشخصي والتغذية الرياضية،
+        مع خبرة تتجاوز ٥ سنوات وأكثر من ٥٠٠ قصة نجاح حقيقية.
+        أسلوبي مبني على العلم الحقيقي لا الوصفات الجاهزة.
+      </p>
+
+      <div class="cert-list">
+        <div class="cert-row">
+          <div class="cert-icon"><div class="cert-icon-dot"></div></div>
+          <span class="cert-txt">NASM Master Trainer</span>
+          <span class="cert-badge">NASM</span>
+        </div>
+        <div class="cert-row">
+          <div class="cert-icon"><div class="cert-icon-dot"></div></div>
+          <span class="cert-txt">ISSA Certified Personal Trainer</span>
+          <span class="cert-badge">ISSA</span>
+        </div>
+        <div class="cert-row">
+          <div class="cert-icon"><div class="cert-icon-dot"></div></div>
+          <span class="cert-txt">ACE Group Fitness Instructor</span>
+          <span class="cert-badge">ACE</span>
+        </div>
+        <div class="cert-row">
+          <div class="cert-icon"><div class="cert-icon-dot"></div></div>
+          <span class="cert-txt">NASM Nutrition Coach</span>
+          <span class="cert-badge">NASM</span>
+        </div>
+      </div>
+
+      <div class="cert-photos-row">
+        <div class="cert-photo">
+          <img src="5406581570845478842.jpg" alt="ACE Certificate">
+        </div>
+        <div class="cert-photo">
+          <img src="5406581570845478843.jpg" alt="ISSA Certificate">
+        </div>
+      </div>
+
+      <a href="#cta" class="btn-gold">تواصل مع أحمد</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROGRAMS ══ -->
+<section class="programs" id="programs">
+  <div class="programs-bg"></div>
+  <div class="programs-inner">
+    <div class="programs-head reveal">
+      <div>
+        <div class="sec-tag">
+          <div class="sec-tag-line"></div>
+          <span class="sec-tag-txt">البرامج</span>
+        </div>
+        <h2 class="sec-title">برامج <span class="gold-txt">JMMY FIT</span></h2>
+      </div>
+      <a href="#cta" class="btn-ghost">كل البرامج ←</a>
+    </div>
+
+    <div class="bento reveal">
+      <!-- Card 1 -->
+      <div class="bento-card">
+        <div class="bc-num">01</div>
+        <span class="bc-icon">⏳</span>
+        <div class="bc-title">Fit Queens — ساعة رملية</div>
+        <p class="bc-desc">تركيز على شكل الساعة الرملية من غير تكبير — مخصص للجيم</p>
+        <ul class="bc-features">
+          <li><div class="bc-dot"></div>برنامج تدريبي ١٢ أسبوع</li>
+          <li><div class="bc-dot"></div>خطة غذائية مخصصة</li>
+          <li><div class="bc-dot"></div>متابعة أسبوعية</li>
+          <li><div class="bc-dot"></div>فيديوهات شرح التمارين</li>
+        </ul>
+        <div class="bc-price">
+          <span class="bc-old">800 ج.م</span>
+          <span class="bc-new">399</span>
+          <span class="bc-cur">ج.م</span>
+        </div>
+        <button class="bc-btn" onclick="location.href='checkout.html?product=1'">احجزي الآن</button>
+      </div>
+
+      <!-- Card 2 — Featured -->
+      <div class="bento-card featured">
+        <div class="bc-badge">⭐ الأكثر طلباً</div>
+        <div class="bc-num">02</div>
+        <span class="bc-icon">🍑</span>
+        <div class="bc-title">Fit Queens — جلوتس أكتر</div>
+        <p class="bc-desc">جلوتس أكتر وفخد أمامي أقل — تركيز جزء سفلي احترافي</p>
+        <ul class="bc-features">
+          <li><div class="bc-dot"></div>برنامج تدريبي ١٢ أسبوع</li>
+          <li><div class="bc-dot"></div>خطة غذائية مخصصة</li>
+          <li><div class="bc-dot"></div>متابعة أسبوعية</li>
+          <li><div class="bc-dot"></div>فيديوهات شرح التمارين</li>
+          <li><div class="bc-dot"></div>دعم واتساب مباشر</li>
+        </ul>
+        <div class="bc-price">
+          <span class="bc-old">800 ج.م</span>
+          <span class="bc-new">399</span>
+          <span class="bc-cur">ج.م</span>
+        </div>
+        <button class="bc-btn" onclick="location.href='checkout.html?product=2'">احجزي الآن</button>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bento-card">
+        <div class="bc-num">03</div>
+        <span class="bc-icon">✨</span>
+        <div class="bc-title">Fit Queens — تناسق كامل</div>
+        <p class="bc-desc">تركيز على الزنود والفخد الداخلي مع تناسق فوق وتحت</p>
+        <ul class="bc-features">
+          <li><div class="bc-dot"></div>برنامج تدريبي ١٢ أسبوع</li>
+          <li><div class="bc-dot"></div>خطة غذائية مخصصة</li>
+          <li><div class="bc-dot"></div>متابعة أسبوعية</li>
+          <li><div class="bc-dot"></div>فيديوهات شرح التمارين</li>
+        </ul>
+        <div class="bc-price">
+          <span class="bc-old">800 ج.م</span>
+          <span class="bc-new">399</span>
+          <span class="bc-cur">ج.م</span>
+        </div>
+        <button class="bc-btn" onclick="location.href='checkout.html?product=3'">احجزي الآن</button>
+      </div>
+    </div>
+
+    <!-- Training images strip -->
+    <div class="prog-img-strip reveal">
+      <img src="5406581570845478880.jpg" alt="برامج تدريب">
+      <img src="5406581570845478881.jpg" alt="muscle splits">
+    </div>
+  </div>
+</section>
+
+<!-- ══ RESULTS ══ -->
+<section class="results" id="results">
+  <div class="results-head reveal">
+    <div class="sec-tag" style="justify-content:center">
+      <div class="sec-tag-line"></div>
+      <span class="sec-tag-txt">نتائج حقيقية</span>
+      <div class="sec-tag-line"></div>
+    </div>
+    <h2 class="sec-title" style="text-align:center">نتائج عملاء <span class="gold-txt">JMMY FIT</span></h2>
+    <p style="font-size:13px;color:var(--muted);margin-top:14px;text-align:center;line-height:1.8">
+      الصور في جروب مغلق على الإنستجرام — حفاظاً على خصوصية العملاء
+    </p>
+  </div>
+  <div class="results-grid">
+
+    <div class="result-card reveal">
+      <div class="result-img" style="background:linear-gradient(135deg,#0d1a0d,#1a3a1a)">
+        <div class="r-stat-big">−١٢</div>
+        <div class="r-stat-unit">كيلو</div>
+        <div class="r-weeks">١٢ أسبوع</div>
+        <span class="result-label">قبل / بعد</span>
+      </div>
+      <div class="result-body">
+        <div class="result-name">سارة م.</div>
+        <div class="result-detail">حرق دهون — برنامج ساعة رملية</div>
+      </div>
+    </div>
+
+    <div class="result-card reveal">
+      <div class="result-img" style="background:linear-gradient(135deg,#1a0d0d,#3a1a1a)">
+        <div class="r-stat-big">+٤</div>
+        <div class="r-stat-unit">كيلو عضل</div>
+        <div class="r-weeks">١٦ أسبوع</div>
+        <span class="result-label">قبل / بعد</span>
+      </div>
+      <div class="result-body">
+        <div class="result-name">نور ع.</div>
+        <div class="result-detail">Body Recomposition ناجح</div>
+      </div>
+    </div>
+
+    <div class="result-card reveal">
+      <div class="result-img" style="background:linear-gradient(135deg,#0d0d1a,#1a1a3a)">
+        <div class="r-stat-big">−٩</div>
+        <div class="r-stat-unit">كيلو</div>
+        <div class="r-weeks">١٠ أسابيع</div>
+        <span class="result-label">قبل / بعد</span>
+      </div>
+      <div class="result-body">
+        <div class="result-name">ريم ك.</div>
+        <div class="result-detail">جلوتس + تناسق كامل</div>
+      </div>
+    </div>
+
+    <div class="result-card reveal">
+      <div class="result-img" style="background:linear-gradient(135deg,#1a1200,#3a2a00)">
+        <div class="r-stat-big">−٨</div>
+        <div class="r-stat-unit">كيلو</div>
+        <div class="r-weeks">١٢ أسبوع</div>
+        <span class="result-label">قبل / بعد</span>
+      </div>
+      <div class="result-body">
+        <div class="result-name">لمى ص.</div>
+        <div class="result-detail">حرق دهون + بناء عضل</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="testimonials" id="testimonials">
+  <div class="testi-head reveal">
+    <div class="sec-tag" style="justify-content:center">
+      <div class="sec-tag-line"></div>
+      <span class="sec-tag-txt">ماذا قالوا</span>
+      <div class="sec-tag-line"></div>
+    </div>
+    <h2 class="sec-title">آراء عملاء <span class="gold-txt">أحمد جمال</span></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-q">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-txt">والله تجربتي كانت أحسن تجربة في حياتي التدريبية. المعرفة والتحفيز والمتابعة المستمرة من أحمد خلّت رحلتي أجمل بألف مرة.</p>
+      <div class="testi-author">
+        <div class="testi-av">ج</div>
+        <div class="testi-info"><strong>جنى أحمد</strong><span>عميلة JMMY FIT</span></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-q">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-txt">مش صدقت إن ممكن أحقق النتيجة دي من غير ما أكون في جيم طول الوقت. البرنامج كان سهل التطبيق وعملي جداً.</p>
+      <div class="testi-author">
+        <div class="testi-av">س</div>
+        <div class="testi-info"><strong>سلمى ط.</strong><span>عميلة JMMY FIT</span></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-q">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-txt">الجهد اللي أحمد بيحطه مع كل عميلة لا يوصف. حاسة إنك الوحيدة اللي شغال معاها. رده السريع على كل سؤال بيفرق كتير.</p>
+      <div class="testi-author">
+        <div class="testi-av">ر</div>
+        <div class="testi-info"><strong>رنا م.</strong><span>عميلة JMMY FIT</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BOOKS ══ -->
+<section class="books" id="books">
+  <div class="books-head reveal">
+    <div class="sec-tag">
+      <div class="sec-tag-line"></div>
+      <span class="sec-tag-txt">المحتوى التعليمي</span>
+    </div>
+    <h2 class="sec-title">الكتب <span class="gold-txt">الإلكترونية</span></h2>
+  </div>
+  <div class="books-grid">
+    <div class="book-card reveal">
+      <div class="book-cover book-c1">
+        <div class="book-spine"></div>
+        <div class="book-front">
+          <div class="book-logo">JMMY<br>FIT</div>
+          <div class="book-front-icon">🥗</div>
+          <div class="book-front-title">وصفات<br>صحية</div>
+          <div class="book-front-sub">٥٠+ وصفة</div>
+        </div>
+      </div>
+      <div class="book-info">
+        <div class="book-badge">كتاب إلكتروني</div>
+        <h3>كتاب الوصفات الصحية</h3>
+        <p>أكثر من ٥٠ وصفة صحية ولذيذة مناسبة لرحلة التحول — سهلة التحضير لكل الأهداف</p>
+        <div class="book-tags">
+          <span class="book-tag">🥗 ٥٠+ وصفة</span>
+          <span class="book-tag">📱 PDF تفاعلي</span>
+          <span class="book-tag">⚡ تحميل فوري</span>
+        </div>
+        <div class="book-price-row">
+          <span class="book-old">500 ج.م</span>
+          <span class="book-new">199</span>
+          <span style="font-size:12px;color:var(--muted)">ج.م</span>
+        </div>
+        <button onclick="location.href='checkout.html?product=4'" class="btn-gold" style="padding:11px 28px;font-size:13px;border:none;cursor:pointer;">اشتري الآن</button>
+      </div>
+    </div>
+    <div class="book-card reveal">
+      <div class="book-cover book-c2">
+        <div class="book-spine"></div>
+        <div class="book-front">
+          <div class="book-logo">JMMY<br>FIT</div>
+          <div class="book-front-icon">🔥</div>
+          <div class="book-front-title">السعرات<br>الحرارية</div>
+          <div class="book-front-sub">دليل شامل</div>
+        </div>
+      </div>
+      <div class="book-info">
+        <div class="book-badge">كتاب إلكتروني</div>
+        <h3>كتاب السعرات الحرارية</h3>
+        <p>دليلك الشامل لحساب السعرات وبناء خطتك الغذائية بنفسك بسهولة واحترافية كاملة</p>
+        <div class="book-tags">
+          <span class="book-tag">🔢 حاسبة مدمجة</span>
+          <span class="book-tag">📱 PDF تفاعلي</span>
+          <span class="book-tag">⚡ تحميل فوري</span>
+        </div>
+        <div class="book-price-row">
+          <span class="book-old">500 ج.م</span>
+          <span class="book-new">199</span>
+          <span style="font-size:12px;color:var(--muted)">ج.م</span>
+        </div>
+        <button onclick="location.href='checkout.html?product=5'" class="btn-gold" style="padding:11px 28px;font-size:13px;border:none;cursor:pointer;">اشتري الآن</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="cta" id="cta">
+  <div class="cta-orb-a"></div>
+  <div class="cta-wm">JMMY FIT</div>
+  <div class="cta-inner reveal">
+    <div class="cta-eyebrow"><span>ابدأ رحلتك</span></div>
+    <h2 class="cta-title">
+      التحول الذي<br>
+      <span class="gold-txt">تستحقه</span><br>
+      بدأ هنا
+    </h2>
+    <p class="cta-sub">خطوة واحدة تفصلك عن الجسم الذي دائماً حلمت به</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/201XXXXXXXXX" class="wa-btn" target="_blank">
+        <span>💬</span>تواصل على واتساب
+      </a>
+      <a href="#programs" class="btn-gold">شوف البرامج</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="footer-logo">JMMY<span>.</span>FIT</a>
+      <p class="footer-about">منصة تدريب رياضي متخصصة مع كوتش أحمد جمال — برامج علمية مخصصة لتحقيق أهدافك بأسرع وقت وأعلى كفاءة.</p>
+      <div class="footer-socials">
+        <a class="f-s" href="#" target="_blank">📸</a>
+        <a class="f-s" href="#" target="_blank">🎬</a>
+        <a class="f-s" href="#" target="_blank">💬</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-h">الموقع</div>
+      <ul class="footer-links">
+        <li><a href="#about">أحمد جمال</a></li>
+        <li><a href="#programs">البرامج</a></li>
+        <li><a href="#results">النتائج</a></li>
+        <li><a href="#testimonials">آراء العملاء</a></li>
+        <li><a href="#books">الكتب</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-h">تواصل</div>
+      <ul class="footer-links">
+        <li><a href="#">@jmmyfit</a></li>
+        <li><a href="#">واتساب مباشر</a></li>
+        <li><a href="#">سياسة الاسترداد</a></li>
+        <li><a href="#">شروط الخدمة</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 JMMY FIT — جميع الحقوق محفوظة</span>
+    <span style="color:var(--gold-border)">Powered by JMMY FIT</span>
+  </div>
+</footer>
+
+<script>
+/* NAV */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+/* CURSOR */
+const cur  = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+if(cur && ring){
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => {
+    mx=e.clientX; my=e.clientY;
+    cur.style.left=mx+'px'; cur.style.top=my+'px';
+  });
+  (function animateRing(){
+    rx += (mx-rx)*.14; ry += (my-ry)*.14;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(animateRing);
+  })();
+  document.querySelectorAll('a,button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cur.style.width='5px'; cur.style.height='5px';
+      ring.style.width='46px'; ring.style.height='46px';
+      ring.style.borderColor='rgba(201,168,76,.5)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cur.style.width='8px'; cur.style.height='8px';
+      ring.style.width='30px'; ring.style.height='30px';
+      ring.style.borderColor='rgba(201,168,76,.2)';
+    });
+  });
+}
+
+/* REVEAL */
+const revObs = new IntersectionObserver((entries) => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting) setTimeout(() => e.target.classList.add('on'), i*80);
+  });
+}, {threshold:.08});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => revObs.observe(el));
+
+/* MOBILE MENU */
+const mobileLinks = document.querySelector('.nav-mid');
+function openMenuStyles(){
+  mobileLinks.style.cssText=`
+    display:flex;flex-direction:column;position:absolute;
+    top:64px;right:0;left:0;
+    background:rgba(3,3,3,.98);
+    padding:24px 32px;gap:20px;
+    border-bottom:1px solid rgba(201,168,76,.15);
+    backdrop-filter:blur(24px);list-style:none;
+  `;
+}
+function closeMenu(){ mobileLinks.style.display='none'; }
+function toggleMenu(){ mobileLinks.style.display==='flex' ? closeMenu() : openMenuStyles(); }
+mobileLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+/* ═══════════════════════════════════
+   PAYMENT MODAL
+═══════════════════════════════════ */
+const PAYPAL_CLIENT_ID = 'YOUR_PAYPAL_CLIENT_ID';
+
+const PRODUCTS = {
+  1:{ name:'Fit Queens — ساعة رملية',   priceEGP:399, priceOld:800, priceUSD:'8.00', paymobLink:'https://accept.paymob.com/YOUR_LINK_1' },
+  2:{ name:'Fit Queens — جلوتس أكتر',   priceEGP:399, priceOld:800, priceUSD:'8.00', paymobLink:'https://accept.paymob.com/YOUR_LINK_2' },
+  3:{ name:'Fit Queens — تناسق كامل',   priceEGP:399, priceOld:800, priceUSD:'8.00', paymobLink:'https://accept.paymob.com/YOUR_LINK_3' },
+  4:{ name:'كتاب الوصفات الصحية',       priceEGP:199, priceOld:500, priceUSD:'4.00', paymobLink:'https://accept.paymob.com/YOUR_LINK_4' },
+  5:{ name:'كتاب السعرات الحرارية',     priceEGP:199, priceOld:500, priceUSD:'4.00', paymobLink:'https://accept.paymob.com/YOUR_LINK_5' },
+};
+
+let activeProd=null, ppLoaded=false, ppRendered=false;
+
+function openPayModal(id){
+  activeProd = PRODUCTS[id];
+  document.getElementById('payTitle').textContent = activeProd.name;
+  document.getElementById('payOld').textContent   = activeProd.priceOld+' ج.م';
+  document.getElementById('payNew').textContent   = activeProd.priceEGP;
+  document.getElementById('payContent').style.display = '';
+  document.getElementById('paySuccess').style.display  = 'none';
+  document.getElementById('payModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if(!ppLoaded) loadPayPal();
+  else if(!ppRendered) renderPayPal();
+  else reRenderPayPal();
+}
+function closePayModal(){
+  document.getElementById('payModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function goPayMob(){
+  if(activeProd) window.open(activeProd.paymobLink,'_blank');
+}
+function loadPayPal(){
+  ppLoaded=true;
+  const s=document.createElement('script');
+  s.src=`https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&currency=USD&locale=ar_EG&intent=capture`;
+  s.onload=renderPayPal;
+  document.head.appendChild(s);
+}
+function renderPayPal(){
+  ppRendered=true;
+  document.getElementById('paypal-button-container').innerHTML='';
+  paypal.Buttons({
+    style:{layout:'horizontal',color:'gold',shape:'rect',label:'paypal',height:46},
+    createOrder(_d,actions){
+      return actions.order.create({
+        purchase_units:[{description:activeProd.name,amount:{value:activeProd.priceUSD}}]
+      });
+    },
+    onApprove(_d,actions){ return actions.order.capture().then(()=>showSuccess()); },
+    onError(err){ console.error('PayPal error',err); }
+  }).render('#paypal-button-container');
+}
+function reRenderPayPal(){
+  document.getElementById('paypal-button-container').innerHTML='';
+  renderPayPal();
+}
+function showSuccess(){
+  document.getElementById('payContent').style.display='none';
+  document.getElementById('paySuccess').style.display='';
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closePayModal(); });
+</script>
+</body>
+</html>

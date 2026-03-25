@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>البرامج — JMMY FIT</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#030303;--dark:#0A0A0A;--card:#0F0F0F;--card2:#141414;--card3:#1A1A1A;
+  --gold:#C9A84C;--gold-lt:#F2D060;--gold-dk:#7A5F20;
+  --gb:rgba(201,168,76,.12);--glow:rgba(201,168,76,.25);
+  --white:#F5F0E8;--muted:rgba(245,240,232,.48);--muted2:rgba(245,240,232,.18);
+  --border:rgba(245,240,232,.07);--gold-border:rgba(201,168,76,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:var(--black);color:var(--white);min-height:100vh}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:var(--gold)}
+nav{
+  position:fixed;top:0;width:100%;z-index:100;
+  padding:16px 48px;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(3,3,3,.96);border-bottom:1px solid var(--gold-border);
+  backdrop-filter:blur(20px);
+}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:7px;color:var(--white);text-decoration:none}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:14px;align-items:center}
+.nav-link{font-size:12px;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s}
+.nav-link:hover{color:var(--gold)}
+.nav-dash{font-size:12px;font-weight:700;color:var(--gold);background:var(--gb);border:1px solid var(--gold-border);padding:7px 18px;border-radius:2px;text-decoration:none;transition:all .3s}
+.nav-dash:hover{background:var(--gold);color:var(--black)}
+
+/* HERO */
+.page-hero{
+  padding:120px 56px 64px;background:var(--dark);
+  border-bottom:1px solid var(--gold-border);
+  position:relative;overflow:hidden;text-align:center;
+}
+.hero-orb{
+  position:absolute;width:600px;height:600px;border-radius:50%;
+  filter:blur(100px);
+  background:radial-gradient(circle,rgba(201,168,76,.06),transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;
+}
+.hero-wm{
+  position:absolute;font-family:'Bebas Neue',sans-serif;font-size:clamp(100px,16vw,220px);
+  color:rgba(201,168,76,.025);letter-spacing:10px;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  white-space:nowrap;pointer-events:none;user-select:none;
+}
+.page-tag{display:inline-flex;align-items:center;gap:12px;margin-bottom:14px;justify-content:center}
+.page-tag-line{width:28px;height:1px;background:var(--gold)}
+.page-tag-txt{font-size:10px;font-weight:700;letter-spacing:5px;color:var(--gold);text-transform:uppercase}
+.page-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(48px,8vw,110px);letter-spacing:4px;line-height:.9;margin-bottom:16px;
+  position:relative;z-index:1;
+}
+.page-title span{background:linear-gradient(120deg,var(--gold-lt),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.page-sub{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(16px,2vw,22px);
+  font-style:italic;color:var(--muted);margin-bottom:40px;position:relative;z-index:1;
+}
+.hero-trust{
+  display:flex;justify-content:center;gap:40px;flex-wrap:wrap;position:relative;z-index:1;
+}
+.trust-item{text-align:center}
+.trust-num{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--gold)}
+.trust-lbl{font-size:11px;color:var(--muted);letter-spacing:1px}
+
+/* PROGRAMS GRID */
+.programs-wrap{padding:64px 56px}
+.programs-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.prog-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;overflow:hidden;
+  transition:all .35s;position:relative;
+}
+.prog-card:hover{
+  border-color:var(--gold-border);transform:translateY(-8px);
+  box-shadow:0 24px 60px rgba(0,0,0,.5);
+}
+.prog-card.featured{border-color:var(--gold-border)}
+.prog-card-top{
+  height:200px;position:relative;overflow:hidden;
+  background:var(--card2);
+}
+.prog-card-top img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .5s;opacity:.7;
+}
+.prog-card:hover .prog-card-top img{transform:scale(1.05)}
+.prog-card-top-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,10,10,.96) 0%,rgba(10,10,10,.3) 60%,transparent 100%);
+}
+.prog-card-icon{
+  position:absolute;bottom:18px;right:18px;
+  font-size:32px;
+}
+.prog-feat-badge{
+  position:absolute;top:14px;left:14px;
+  background:var(--gold);color:var(--black);
+  font-size:9px;font-weight:800;letter-spacing:2px;
+  padding:4px 10px;border-radius:2px;text-transform:uppercase;
+}
+.prog-card-body{padding:24px}
+.prog-num{
+  font-family:'Bebas Neue',sans-serif;font-size:44px;
+  color:rgba(201,168,76,.08);line-height:1;margin-bottom:6px;
+  transition:color .3s;
+}
+.prog-card:hover .prog-num{color:rgba(201,168,76,.18)}
+.prog-title{font-size:17px;font-weight:800;color:var(--white);margin-bottom:6px}
+.prog-sub{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:18px}
+.prog-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.prog-tag{
+  font-size:10px;color:var(--muted);
+  background:var(--card2);border:1px solid var(--border);
+  padding:3px 10px;border-radius:2px;
+}
+.prog-features{list-style:none;margin-bottom:20px}
+.prog-features li{
+  font-size:12px;color:var(--muted);
+  padding:6px 0;border-bottom:1px solid rgba(201,168,76,.05);
+  display:flex;align-items:center;gap:8px;
+}
+.prog-features li:last-child{border-bottom:none}
+.pf-dot{width:4px;height:4px;background:var(--gold);border-radius:50%;flex-shrink:0}
+.prog-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
+.price-old{font-size:12px;color:var(--muted2);text-decoration:line-through}
+.price-new{font-family:'Bebas Neue',sans-serif;font-size:44px;color:var(--gold);line-height:1}
+.price-cur{font-size:12px;color:var(--muted)}
+.price-save{
+  font-size:10px;font-weight:700;
+  color:#4ADE80;background:rgba(74,222,128,.1);
+  padding:2px 8px;border-radius:2px;margin-right:6px;
+}
+.prog-btn{
+  width:100%;padding:14px;background:transparent;
+  border:1px solid var(--gold-border);border-radius:4px;
+  color:var(--gold);font-family:'Cairo',sans-serif;
+  font-size:13px;font-weight:700;cursor:pointer;
+  transition:all .3s;letter-spacing:.5px;
+}
+.prog-btn:hover,.prog-card.featured .prog-btn{background:var(--gold);color:var(--black)}
+.prog-compare-row{
+  display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;
+}
+.prog-compare-btn{
+  font-size:11px;color:var(--muted);text-decoration:none;
+  background:none;border:none;cursor:pointer;
+  transition:color .2s;padding:0;
+}
+.prog-compare-btn:hover{color:var(--gold)}
+
+/* COMPARISON TABLE */
+.compare-wrap{
+  padding:0 56px 64px;
+}
+.compare-title{
+  font-family:'Bebas Neue',sans-serif;font-size:32px;
+  letter-spacing:2px;margin-bottom:24px;text-align:center;
+  color:var(--white);
+}
+.compare-table-wrap{overflow-x:auto}
+.compare-table{
+  width:100%;border-collapse:collapse;
+}
+.compare-table th{
+  padding:16px 20px;
+  background:var(--card2);
+  font-size:11px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gold);
+  border:1px solid var(--border);
+}
+.compare-table th:first-child{color:var(--muted);text-align:right}
+.compare-table td{
+  padding:14px 20px;text-align:center;
+  font-size:13px;color:var(--white);
+  border:1px solid var(--border);
+  background:var(--card);
+}
+.compare-table td:first-child{text-align:right;color:var(--muted);font-weight:600}
+.compare-table tr:hover td{background:var(--card2)}
+.check{color:#4ADE80;font-size:16px}
+.cross{color:rgba(245,240,232,.2);font-size:16px}
+
+/* PAYMENT MODAL */
+.pay-modal{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;padding:20px}
+.pay-modal.open{display:flex}
+.pay-overlay{position:absolute;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(10px)}
+.pay-box{
+  position:relative;z-index:1;background:var(--card2);
+  border:1px solid var(--gold-border);border-radius:12px;padding:40px 36px 32px;
+  width:100%;max-width:420px;
+  box-shadow:0 40px 100px rgba(0,0,0,.7);
+  animation:payUp .3s ease;
+}
+@keyframes payUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.pay-close{position:absolute;top:14px;left:14px;width:30px;height:30px;border-radius:50%;background:rgba(245,240,232,.05);border:none;color:var(--muted);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.pay-close:hover{background:var(--gb);color:var(--gold)}
+.pay-eyebrow{font-size:10px;font-weight:700;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.pay-title{font-size:18px;font-weight:800;color:var(--white);margin-bottom:14px}
+.pay-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:22px}
+.pay-price-old{font-size:13px;color:var(--muted2);text-decoration:line-through}
+.pay-price-new{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--gold);line-height:1}
+.pay-price-cur{font-size:14px;color:var(--muted)}
+.pay-divider{height:1px;background:var(--gold-border);margin-bottom:20px}
+.pay-sub{font-size:12px;color:var(--muted);text-align:center;margin-bottom:18px;letter-spacing:.5px}
+.pay-methods{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+#paypal-button-container{min-height:48px;border-radius:6px;overflow:hidden}
+.paymob-btn{
+  width:100%;padding:13px 20px;
+  background:linear-gradient(135deg,#0f2a5e,#1a3a7e);
+  border:1px solid rgba(50,100,220,.35);border-radius:6px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  transition:all .3s;color:#fff;font-family:'Cairo',sans-serif;
+}
+.paymob-btn:hover{background:linear-gradient(135deg,#163480,#1e449a);transform:translateY(-2px)}
+.paymob-btn-text{display:flex;flex-direction:column;align-items:center}
+.paymob-btn-main{font-size:14px;font-weight:700}
+.paymob-btn-sub{font-size:10px;color:rgba(255,255,255,.5);margin-top:1px}
+.paymob-logo{font-size:22px}
+.pay-secure{font-size:11px;color:var(--muted2);text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:12px 18px}
+  .page-hero{padding:84px 18px 40px}
+  .programs-wrap{padding:36px 18px}
+  .compare-wrap{padding:0 18px 40px}
+  .programs-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .prog-card-top{height:160px}
+  .prog-card-body{padding:18px 16px}
+  .prog-title{font-size:15px}
+  .prog-sub{font-size:11px}
+}
+@media(max-width:600px){
+  nav{padding:12px 14px}
+  .page-hero{padding:80px 14px 36px}
+  .programs-wrap{padding:28px 14px}
+  .compare-wrap{padding:0 14px 32px}
+  .programs-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .prog-card-top{height:130px}
+  .prog-card-body{padding:14px 12px}
+  .prog-title{font-size:13px}
+  .prog-features{display:none}
+  .hero-trust{gap:16px}
+  .trust-num{font-size:26px}
+  .page-title{font-size:clamp(38px,10vw,80px)}
+  .compare-table th,.compare-table td{padding:10px 10px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">JMMY<span>.</span>FIT</a>
+  <div class="nav-links">
+    <a href="exercises.html" class="nav-link">التمارين</a>
+    <a href="calculator.html" class="nav-link">الحاسبة</a>
+    <a href="dashboard.html" class="nav-dash">لوحة التحكم</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="hero-orb"></div>
+  <div class="hero-wm">PROGRAMS</div>
+  <div class="page-tag"><div class="page-tag-line"></div><span class="page-tag-txt">برامج JMMY FIT</span><div class="page-tag-line"></div></div>
+  <h1 class="page-title">برامج <span>مخصصة</span><br>لكل هدف</h1>
+  <p class="page-sub">"مش بديكي السمكة — بعلمك إزاي تصطادي"</p>
+  <div class="hero-trust">
+    <div class="trust-item"><div class="trust-num">500+</div><div class="trust-lbl">عميلة ناجحة</div></div>
+    <div class="trust-item"><div class="trust-num">12</div><div class="trust-lbl">أسبوع التزام</div></div>
+    <div class="trust-item"><div class="trust-num">98%</div><div class="trust-lbl">نسبة النجاح</div></div>
+    <div class="trust-item"><div class="trust-num">5+</div><div class="trust-lbl">سنوات خبرة</div></div>
+  </div>
+</div>
+
+<!-- PROGRAMS GRID -->
+<div class="programs-wrap">
+  <div class="programs-grid">
+
+    <!-- PROG 1 -->
+    <div class="prog-card">
+      <div class="prog-card-top">
+        <img src="5406581570845478880.jpg" alt="Fit Queens Hourglass">
+        <div class="prog-card-top-overlay"></div>
+        <div class="prog-card-icon">⏳</div>
+      </div>
+      <div class="prog-card-body">
+        <div class="prog-num">01</div>
+        <div class="prog-title">Fit Queens — ساعة رملية</div>
+        <p class="prog-sub">تركيز على شكل الجسم الساعة الرملية من غير تكبير — مخصص للجيم فقط</p>
+        <div class="prog-tags">
+          <span class="prog-tag">🏋️ جيم</span>
+          <span class="prog-tag">⏱ ١٢ أسبوع</span>
+          <span class="prog-tag">👩 للسيدات</span>
+        </div>
+        <ul class="prog-features">
+          <li><div class="pf-dot"></div>برنامج تدريبي ١٢ أسبوع مفصّل</li>
+          <li><div class="pf-dot"></div>خطة غذائية مخصصة كاملة</li>
+          <li><div class="pf-dot"></div>متابعة أسبوعية مع الكوتش</li>
+          <li><div class="pf-dot"></div>فيديوهات شرح التمارين</li>
+          <li><div class="pf-dot"></div>مجموعة واتساب دعم</li>
+        </ul>
+        <div class="prog-price-row">
+          <span class="price-old">800 ج.م</span>
+          <span class="price-new">399</span>
+          <span class="price-cur">ج.م</span>
+          <span class="price-save">وفري 50%</span>
+        </div>
+        <button class="prog-btn" onclick="location.href='checkout.html?product=1'">احجزي الآن ←</button>
+      </div>
+    </div>
+
+    <!-- PROG 2 — FEATURED -->
+    <div class="prog-card featured">
+      <div class="prog-feat-badge">⭐ الأكثر طلباً</div>
+      <div class="prog-card-top">
+        <img src="5406581570845478881.jpg" alt="Fit Queens Glutes">
+        <div class="prog-card-top-overlay"></div>
+        <div class="prog-card-icon">🍑</div>
+      </div>
+      <div class="prog-card-body">
+        <div class="prog-num">02</div>
+        <div class="prog-title">Fit Queens — جلوتس أكتر</div>
+        <p class="prog-sub">جلوتس أكتر وفخد أمامي أقل — تركيز جزء سفلي احترافي بنتايج مضمونة</p>
+        <div class="prog-tags">
+          <span class="prog-tag">🏋️ جيم</span>
+          <span class="prog-tag">⏱ ١٢ أسبوع</span>
+          <span class="prog-tag">👩 للسيدات</span>
+          <span class="prog-tag">🔥 الأعلى تقييماً</span>
+        </div>
+        <ul class="prog-features">
+          <li><div class="pf-dot"></div>برنامج تدريبي ١٢ أسبوع مفصّل</li>
+          <li><div class="pf-dot"></div>خطة غذائية مخصصة كاملة</li>
+          <li><div class="pf-dot"></div>متابعة أسبوعية مع الكوتش</li>
+          <li><div class="pf-dot"></div>فيديوهات شرح التمارين</li>
+          <li><div class="pf-dot"></div>دعم واتساب مباشر ٧/٧</li>
+          <li><div class="pf-dot"></div>تقرير تقدم شهري</li>
+        </ul>
+        <div class="prog-price-row">
+          <span class="price-old">800 ج.م</span>
+          <span class="price-new">399</span>
+          <span class="price-cur">ج.م</span>
+          <span class="price-save">وفري 50%</span>
+        </div>
+        <button class="prog-btn" onclick="location.href='checkout.html?product=2'">احجزي الآن ←</button>
+      </div>
+    </div>
+
+    <!-- PROG 3 -->
+    <div class="prog-card">
+      <div class="prog-card-top">
+        <img src="5406581570845478884.jpg" alt="Fit Queens Balance">
+        <div class="prog-card-top-overlay"></div>
+        <div class="prog-card-icon">✨</div>
+      </div>
+      <div class="prog-card-body">
+        <div class="prog-num">03</div>
+        <div class="prog-title">Fit Queens — تناسق كامل</div>
+        <p class="prog-sub">تركيز على الزنود والفخد الداخلي مع تناسق فوق وتحت بشكل احترافي</p>
+        <div class="prog-tags">
+          <span class="prog-tag">🏋️ جيم</span>
+          <span class="prog-tag">⏱ ١٢ أسبوع</span>
+          <span class="prog-tag">👩 للسيدات</span>
+        </div>
+        <ul class="prog-features">
+          <li><div class="pf-dot"></div>برنامج تدريبي ١٢ أسبوع مفصّل</li>
+          <li><div class="pf-dot"></div>خطة غذائية مخصصة كاملة</li>
+          <li><div class="pf-dot"></div>متابعة أسبوعية مع الكوتش</li>
+          <li><div class="pf-dot"></div>فيديوهات شرح التمارين</li>
+          <li><div class="pf-dot"></div>مجموعة واتساب دعم</li>
+        </ul>
+        <div class="prog-price-row">
+          <span class="price-old">800 ج.م</span>
+          <span class="price-new">399</span>
+          <span class="price-cur">ج.م</span>
+          <span class="price-save">وفري 50%</span>
+        </div>
+        <button class="prog-btn" onclick="location.href='checkout.html?product=3'">احجزي الآن ←</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARISON TABLE -->
+<div class="compare-wrap">
+  <div class="compare-title">قارني بين البرامج</div>
+  <div class="compare-table-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>الميزة</th>
+          <th>ساعة رملية</th>
+          <th>جلوتس أكتر ⭐</th>
+          <th>تناسق كامل</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>مدة البرنامج</td><td>١٢ أسبوع</td><td>١٢ أسبوع</td><td>١٢ أسبوع</td></tr>
+        <tr><td>خطة تدريبية</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>خطة غذائية</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>فيديوهات شرح</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>متابعة أسبوعية</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>دعم واتساب ٧/٧</td><td class="cross">—</td><td class="check">✓</td><td class="cross">—</td></tr>
+        <tr><td>تقرير تقدم شهري</td><td class="cross">—</td><td class="check">✓</td><td class="cross">—</td></tr>
+        <tr><td>التركيز الرئيسي</td><td>خصر + أكتاف</td><td>جلوتس + فخد</td><td>كامل + زنود</td></tr>
+        <tr><td>السعر</td><td style="color:var(--gold);font-weight:700">399 ج.م</td><td style="color:var(--gold);font-weight:700">399 ج.م</td><td style="color:var(--gold);font-weight:700">399 ج.م</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="pay-modal" id="payModal">
+  <div class="pay-overlay" onclick="closePayModal()"></div>
+  <div class="pay-box">
+    <button class="pay-close" onclick="closePayModal()">✕</button>
+    <div class="pay-eyebrow">إتمام الحجز</div>
+    <div class="pay-title" id="payTitle">—</div>
+    <div class="pay-price-row">
+      <span class="pay-price-old" id="payOld"></span>
+      <span class="pay-price-new" id="payNew"></span>
+      <span class="pay-price-cur">ج.م</span>
+    </div>
+    <div class="pay-divider"></div>
+    <p class="pay-sub">اختاري طريقة الدفع</p>
+    <div class="pay-methods">
+      <div id="paypal-button-container"></div>
+      <button class="paymob-btn" onclick="goPayMob()">
+        <span class="paymob-logo">💳</span>
+        <span class="paymob-btn-text">
+          <span class="paymob-btn-main">ادفعي بـ PayMob</span>
+          <span class="paymob-btn-sub">فيزا · ماستركارد · فودافون كاش · محافظ</span>
+        </span>
+      </button>
+    </div>
+    <div class="pay-secure">🔒 الدفع آمن ومشفر بالكامل</div>
+  </div>
+</div>
+
+<script>
+const PAYPAL_CLIENT_ID='YOUR_PAYPAL_CLIENT_ID';
+const PRODUCTS={
+  1:{name:'Fit Queens — ساعة رملية',priceEGP:399,priceOld:800,priceUSD:'8.00',paymobLink:'https://accept.paymob.com/YOUR_LINK_1'},
+  2:{name:'Fit Queens — جلوتس أكتر',priceEGP:399,priceOld:800,priceUSD:'8.00',paymobLink:'https://accept.paymob.com/YOUR_LINK_2'},
+  3:{name:'Fit Queens — تناسق كامل',priceEGP:399,priceOld:800,priceUSD:'8.00',paymobLink:'https://accept.paymob.com/YOUR_LINK_3'},
+};
+let activeProd=null,ppLoaded=false,ppRendered=false;
+
+function openPay(id){
+  activeProd=PRODUCTS[id];
+  document.getElementById('payTitle').textContent=activeProd.name;
+  document.getElementById('payOld').textContent=activeProd.priceOld+' ج.م';
+  document.getElementById('payNew').textContent=activeProd.priceEGP;
+  document.getElementById('payModal').classList.add('open');
+  document.body.style.overflow='hidden';
+  if(!ppLoaded)loadPayPal();
+  else if(!ppRendered)renderPayPal();
+  else reRenderPayPal();
+}
+function closePayModal(){
+  document.getElementById('payModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function goPayMob(){if(activeProd)window.open(activeProd.paymobLink,'_blank')}
+function loadPayPal(){
+  ppLoaded=true;
+  const s=document.createElement('script');
+  s.src=`https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&currency=USD`;
+  s.onload=renderPayPal;document.head.appendChild(s);
+}
+function renderPayPal(){
+  ppRendered=true;
+  document.getElementById('paypal-button-container').innerHTML='';
+  paypal.Buttons({
+    style:{layout:'horizontal',color:'gold',shape:'rect',label:'paypal',height:46},
+    createOrder(_d,a){return a.order.create({purchase_units:[{description:activeProd.name,amount:{value:activeProd.priceUSD}}]})},
+    onApprove(_d,a){return a.order.capture().then(()=>alert('تم الدفع بنجاح! شكراً ❤️'))},
+  }).render('#paypal-button-container');
+}
+function reRenderPayPal(){document.getElementById('paypal-button-container').innerHTML='';renderPayPal()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePayModal()});
+</script>
+</body>
+</html>

@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إتمام الشراء — JMMY FIT</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<!-- PayPal SDK -->
+<!-- ⚠️ استبدل YOUR_CLIENT_ID بـ Client ID من https://developer.paypal.com -->
+<script src="https://www.paypal.com/sdk/js?client-id=YOUR_CLIENT_ID&currency=USD&locale=ar_EG&intent=capture&components=buttons" defer></script>
+<style>
+:root{
+  --black:#030303;--dark:#0A0A0A;--card:#0F0F0F;--card2:#141414;
+  --gold:#C9A84C;--gold-lt:#F2D060;--gold-dk:#7A5F20;
+  --gb:rgba(201,168,76,.13);--glow:rgba(201,168,76,.28);
+  --white:#F5F0E8;--muted:rgba(245,240,232,.5);--muted2:rgba(245,240,232,.2);
+  --border:rgba(245,240,232,.07);--gold-border:rgba(201,168,76,.22);
+  --green:#22C55E;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--black);color:var(--white);
+  min-height:100vh;overflow-x:hidden;
+}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* Grain */
+body::before{
+  content:'';position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.4;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* NAV */
+nav{
+  padding:18px 48px;display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--gold-border);
+  background:rgba(3,3,3,.98);backdrop-filter:blur(20px);
+  position:sticky;top:0;z-index:100;
+}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:7px;color:var(--white);text-decoration:none}
+.logo span{color:var(--gold)}
+.nav-steps{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.step{display:flex;align-items:center;gap:6px}
+.step-num{
+  width:22px;height:22px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;
+}
+.step.done .step-num{background:var(--green);color:#fff}
+.step.active .step-num{background:var(--gold);color:var(--black)}
+.step.pending .step-num{background:var(--card2);border:1px solid var(--border);color:var(--muted2)}
+.step-line{width:24px;height:1px;background:var(--border)}
+.step.done + .step-line,.step.active + .step-line{background:var(--gold-border)}
+
+/* LAYOUT */
+.checkout-page{
+  max-width:1080px;margin:0 auto;
+  padding:48px 24px 80px;
+  display:grid;grid-template-columns:1fr 420px;
+  gap:28px;align-items:start;
+  position:relative;z-index:1;
+}
+
+/* ═══ ORDER SUMMARY (right) ═══ */
+.order-summary{
+  background:var(--card2);
+  border:1px solid var(--gold-border);
+  border-radius:14px;overflow:hidden;
+  position:sticky;top:88px;
+}
+.summary-header{
+  padding:20px 24px;
+  border-bottom:1px solid var(--gold-border);
+  background:linear-gradient(135deg,rgba(201,168,76,.06),transparent);
+  position:relative;
+}
+.summary-header::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,transparent,var(--gold),transparent);
+}
+.summary-label{font-size:10px;font-weight:700;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.product-row{display:flex;align-items:center;gap:14px}
+.product-icon-wrap{
+  width:56px;height:72px;border-radius:6px;flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;
+  background:linear-gradient(135deg,var(--dark),var(--card));
+  border:1px solid var(--gold-border);
+  font-size:22px;
+}
+.product-icon-logo{font-family:'Bebas Neue',sans-serif;font-size:7px;letter-spacing:2px;color:var(--gold)}
+.product-title{font-size:16px;font-weight:800;color:var(--white);line-height:1.3;margin-bottom:4px}
+.product-meta{font-size:12px;color:var(--muted)}
+
+.summary-features{padding:16px 24px;border-bottom:1px solid var(--border)}
+.feat-item{
+  display:flex;align-items:center;gap:10px;
+  padding:7px 0;font-size:12px;color:var(--muted);
+  border-bottom:1px solid rgba(201,168,76,.04);
+}
+.feat-item:last-child{border-bottom:none}
+.feat-check{
+  width:18px;height:18px;border-radius:50%;
+  background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.25);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:9px;color:var(--green);
+}
+
+.summary-price{padding:18px 24px;border-bottom:1px solid var(--border)}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.price-row-lbl{font-size:13px;color:var(--muted)}
+.price-row-val{font-size:13px;color:var(--white)}
+.price-original{text-decoration:line-through;color:var(--muted2)}
+.price-discount{color:var(--green);font-size:11px;font-weight:700}
+.price-divider{height:1px;background:var(--gold-border);margin:10px 0}
+.price-total-row{display:flex;justify-content:space-between;align-items:baseline}
+.price-total-lbl{font-size:14px;font-weight:700;color:var(--white)}
+.price-total-val{
+  font-family:'Bebas Neue',sans-serif;font-size:38px;
+  background:linear-gradient(120deg,var(--gold-lt),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;
+}
+.price-total-cur{font-size:13px;color:var(--muted);margin-right:4px}
+
+.summary-guarantee{
+  padding:14px 24px;
+  display:flex;align-items:center;gap:12px;
+  background:rgba(34,197,94,.04);
+}
+.guarantee-icon{font-size:20px}
+.guarantee-txt strong{display:block;font-size:12px;color:var(--green);font-weight:700}
+.guarantee-txt span{font-size:11px;color:var(--muted)}
+
+/* ═══ PAYMENT (left) ═══ */
+.payment-section{display:flex;flex-direction:column;gap:20px}
+
+.section-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;
+}
+.section-head{
+  padding:18px 24px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+}
+.section-num{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--gold);color:var(--black);
+  font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.section-title{font-size:14px;font-weight:700;color:var(--white)}
+.section-body{padding:22px 24px}
+
+/* Contact info */
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.field label{
+  display:block;font-size:10px;font-weight:700;letter-spacing:2px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:7px;
+}
+.field input{
+  width:100%;padding:12px 14px;
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:6px;color:var(--white);
+  font-family:'Cairo',sans-serif;font-size:14px;outline:none;
+  transition:border-color .3s,box-shadow .3s;
+}
+.field input:focus{
+  border-color:var(--gold-border);
+  box-shadow:0 0 0 3px rgba(201,168,76,.08);
+}
+.field input::placeholder{color:var(--muted2)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* PayPal section */
+.paypal-wrap{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;
+}
+.paypal-head{
+  padding:18px 24px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+}
+.paypal-logo-box{
+  background:#003087;border-radius:4px;
+  padding:6px 10px;display:flex;align-items:center;gap:4px;
+  flex-shrink:0;
+}
+.pp-logo{font-family:Georgia,serif;font-size:14px;font-weight:700}
+.pp-p1{color:#009cde}.pp-p2{color:#012169}
+.paypal-head-txt strong{font-size:14px;font-weight:700;display:block}
+.paypal-head-txt span{font-size:11px;color:var(--muted)}
+.paypal-body{padding:20px 24px}
+.paypal-note{
+  font-size:11px;color:var(--muted);
+  text-align:center;margin-bottom:16px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.paypal-note::before,.paypal-note::after{content:'';flex:1;height:1px;background:var(--border)}
+#paypal-button-container{min-height:50px;border-radius:8px;overflow:hidden}
+
+/* Divider OR */
+.or-divider{
+  display:flex;align-items:center;gap:12px;
+  font-size:11px;color:var(--muted2);letter-spacing:2px;
+  margin:16px 0;
+}
+.or-divider::before,.or-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* PayMob button */
+.paymob-btn{
+  width:100%;padding:15px 20px;
+  background:linear-gradient(135deg,#0a1a40,#12297a);
+  border:1px solid rgba(50,100,220,.3);
+  border-radius:10px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  transition:all .3s;color:#fff;font-family:'Cairo',sans-serif;
+  position:relative;overflow:hidden;
+}
+.paymob-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.03),transparent);
+}
+.paymob-btn:hover{
+  background:linear-gradient(135deg,#0f2456,#1a3699);
+  transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(18,41,122,.4);
+  border-color:rgba(50,100,220,.6);
+}
+.paymob-icon{font-size:22px;flex-shrink:0}
+.paymob-content{text-align:right}
+.paymob-main{font-size:14px;font-weight:700;margin-bottom:2px}
+.paymob-sub{font-size:10px;color:rgba(255,255,255,.5);letter-spacing:.5px}
+.paymob-cards{
+  display:flex;align-items:center;gap:6px;flex-shrink:0;
+}
+.card-badge-icon{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);
+  border-radius:3px;padding:3px 5px;font-size:10px;color:rgba(255,255,255,.6);
+  font-weight:700;letter-spacing:.5px;
+}
+
+/* Security badges */
+.security-row{
+  display:flex;justify-content:center;gap:20px;margin-top:16px;flex-wrap:wrap;
+}
+.sec-badge{
+  display:flex;align-items:center;gap:5px;
+  font-size:10px;color:var(--muted2);
+}
+.sec-icon{font-size:13px}
+
+/* ═══ SUCCESS SCREEN ═══ */
+.success-screen{
+  display:none;
+  min-height:100vh;
+  align-items:center;justify-content:center;
+  padding:40px 24px;
+  position:fixed;inset:0;z-index:9999;
+  background:var(--black);
+}
+.success-screen.show{display:flex}
+.success-box{
+  max-width:520px;width:100%;text-align:center;
+  padding:56px 40px;
+  background:var(--card2);
+  border:1px solid var(--gold-border);
+  border-radius:20px;
+  box-shadow:0 40px 100px rgba(0,0,0,.8),0 0 80px rgba(201,168,76,.08);
+  position:relative;overflow:hidden;
+  animation:successPop .5s ease;
+}
+@keyframes successPop{
+  from{opacity:0;transform:scale(.9) translateY(20px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+.success-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(to right,transparent,var(--gold),transparent);
+}
+.success-confetti{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.confetti-piece{
+  position:absolute;width:6px;height:6px;border-radius:50%;
+  animation:confettiFall linear infinite;
+}
+@keyframes confettiFall{
+  from{transform:translateY(-20px) rotate(0deg);opacity:1}
+  to{transform:translateY(500px) rotate(720deg);opacity:0}
+}
+.success-anim{font-size:72px;display:block;margin-bottom:20px;animation:bounceIn .6s .2s both}
+@keyframes bounceIn{
+  from{transform:scale(.3);opacity:0}
+  60%{transform:scale(1.15)}
+  to{transform:scale(1);opacity:1}
+}
+.success-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:42px;letter-spacing:3px;
+  background:linear-gradient(120deg,var(--gold-lt),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:10px;
+}
+.success-sub{font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:28px}
+.success-details{
+  background:var(--gb);border:1px solid var(--gold-border);
+  border-radius:8px;padding:16px 20px;margin-bottom:28px;text-align:right;
+}
+.success-detail-row{
+  display:flex;justify-content:space-between;
+  font-size:13px;padding:6px 0;
+  border-bottom:1px solid rgba(201,168,76,.06);
+}
+.success-detail-row:last-child{border-bottom:none}
+.sd-lbl{color:var(--muted)}
+.sd-val{font-weight:700;color:var(--white)}
+.success-whatsapp{
+  display:inline-flex;align-items:center;gap:10px;
+  background:#22C55E;color:#fff;
+  padding:14px 32px;border-radius:8px;
+  font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;
+  text-decoration:none;transition:all .3s;
+  box-shadow:0 8px 30px rgba(34,197,94,.3);
+}
+.success-whatsapp:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(34,197,94,.45)}
+.success-home{
+  display:block;margin-top:14px;
+  font-size:12px;color:var(--muted);text-decoration:none;
+  transition:color .2s;
+}
+.success-home:hover{color:var(--gold)}
+
+/* RESPONSIVE */
+/* TABLET */
+@media(max-width:900px){
+  nav{padding:12px 20px}
+  .nav-steps{display:none}
+  .checkout-page{
+    grid-template-columns:1fr 340px;
+    gap:16px;padding:28px 16px 60px;
+  }
+  .order-summary{position:sticky;top:72px}
+  .section-body{padding:16px 18px}
+  .section-head{padding:14px 18px}
+  .paypal-body{padding:16px 18px}
+}
+/* MOBILE */
+@media(max-width:640px){
+  nav{padding:12px 14px}
+  .logo{font-size:18px;letter-spacing:4px}
+  .checkout-page{
+    grid-template-columns:1fr;
+    padding:20px 14px 48px;
+    gap:14px;
+  }
+  .order-summary{position:static;order:-1}
+  .summary-header{padding:16px 18px}
+  .summary-features{padding:12px 18px}
+  .summary-price{padding:14px 18px}
+  .summary-guarantee{padding:12px 18px}
+  .product-title{font-size:14px}
+  .price-total-val{font-size:30px}
+  .field-row{grid-template-columns:1fr 1fr}
+  .section-card{border-radius:10px}
+  .paypal-wrap{border-radius:10px}
+  .section-body{padding:14px 16px}
+  .section-head{padding:12px 16px}
+  .paypal-body{padding:14px 16px}
+  .paymob-btn{padding:12px 14px}
+  .paymob-main{font-size:13px}
+  .success-box{padding:36px 24px}
+  .success-title{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<!-- SUCCESS SCREEN -->
+<div class="success-screen" id="successScreen">
+  <div class="success-box">
+    <div class="success-confetti" id="confetti"></div>
+    <span class="success-anim">🎉</span>
+    <div class="success-title">تم الدفع بنجاح!</div>
+    <p class="success-sub">
+      شكراً! تم استلام طلبك بنجاح.<br>
+      سيتواصل معك كوتش أحمد جمال خلال <strong>٢٤ ساعة</strong> لبدء رحلتك.
+    </p>
+    <div class="success-details">
+      <div class="success-detail-row">
+        <span class="sd-lbl">المنتج</span>
+        <span class="sd-val" id="successProduct">—</span>
+      </div>
+      <div class="success-detail-row">
+        <span class="sd-lbl">الاسم</span>
+        <span class="sd-val" id="successName">—</span>
+      </div>
+      <div class="success-detail-row">
+        <span class="sd-lbl">الإيميل</span>
+        <span class="sd-val" id="successEmail">—</span>
+      </div>
+      <div class="success-detail-row">
+        <span class="sd-lbl">المبلغ المدفوع</span>
+        <span class="sd-val" id="successAmount">—</span>
+      </div>
+    </div>
+    <a href="https://wa.me/201XXXXXXXXX" class="success-whatsapp" target="_blank">
+      💬 تواصل مع أحمد على واتساب
+    </a>
+    <a href="index.html" class="success-home">← العودة للموقع الرئيسي</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">JMMY<span>.</span>FIT</a>
+  <div class="nav-steps">
+    <div class="step active">
+      <div class="step-num">1</div>
+      <span>الدفع</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step pending">
+      <div class="step-num">2</div>
+      <span>التأكيد</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step pending">
+      <div class="step-num">3</div>
+      <span>البدء</span>
+    </div>
+  </div>
+  <div style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px">
+    🔒 <span>دفع آمن ومشفر</span>
+  </div>
+</nav>
+
+<!-- CHECKOUT -->
+<div class="checkout-page">
+
+  <!-- ═ LEFT: Payment ═ -->
+  <div class="payment-section">
+
+    <!-- Contact Info -->
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-num">1</div>
+        <div class="section-title">بياناتك الشخصية</div>
+      </div>
+      <div class="section-body">
+        <div class="field-row">
+          <div class="field">
+            <label>الاسم الأول</label>
+            <input type="text" id="firstName" placeholder="سارة">
+          </div>
+          <div class="field">
+            <label>الاسم الأخير</label>
+            <input type="text" id="lastName" placeholder="أحمد">
+          </div>
+        </div>
+        <div class="field">
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="buyerEmail" placeholder="example@email.com">
+        </div>
+        <div class="field">
+          <label>رقم الواتساب</label>
+          <input type="tel" id="buyerPhone" placeholder="201XXXXXXXXX">
+        </div>
+      </div>
+    </div>
+
+    <!-- PayPal -->
+    <div class="paypal-wrap">
+      <div class="paypal-head">
+        <div class="paypal-logo-box">
+          <span class="pp-logo pp-p1">Pay</span>
+          <span class="pp-logo pp-p2">Pal</span>
+        </div>
+        <div class="paypal-head-txt">
+          <strong>الدفع بـ PayPal</strong>
+          <span>بطاقة · PayPal Balance · Pay Later</span>
+        </div>
+      </div>
+      <div class="paypal-body">
+        <p class="paypal-note">اختار طريقة الدفع</p>
+        <div id="paypal-button-container"></div>
+
+        <div class="or-divider">أو</div>
+
+        <button class="paymob-btn" onclick="handlePayMob()">
+          <span class="paymob-icon">💳</span>
+          <div class="paymob-content">
+            <div class="paymob-main">ادفع بـ PayMob</div>
+            <div class="paymob-sub">فيزا · ماستركارد · فودافون كاش · محافظ إلكترونية</div>
+          </div>
+          <div class="paymob-cards">
+            <span class="card-badge-icon">Visa</span>
+            <span class="card-badge-icon">MC</span>
+            <span class="card-badge-icon">VF</span>
+          </div>
+        </button>
+
+        <div class="security-row">
+          <div class="sec-badge"><span class="sec-icon">🔒</span>SSL مشفر</div>
+          <div class="sec-badge"><span class="sec-icon">🛡️</span>حماية PayPal</div>
+          <div class="sec-badge"><span class="sec-icon">✅</span>دفع آمن ١٠٠%</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═ RIGHT: Order Summary ═ -->
+  <div class="order-summary">
+    <div class="summary-header">
+      <div class="summary-label">ملخص الطلب</div>
+      <div class="product-row">
+        <div class="product-icon-wrap">
+          <span id="summaryEmoji">💪</span>
+          <span class="product-icon-logo">JMMY</span>
+        </div>
+        <div>
+          <div class="product-title" id="summaryTitle">—</div>
+          <div class="product-meta" id="summaryMeta">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-features" id="summaryFeatures"></div>
+
+    <div class="summary-price">
+      <div class="price-row">
+        <span class="price-row-lbl">السعر الأصلي</span>
+        <span class="price-row-val price-original" id="summaryOriginal">—</span>
+      </div>
+      <div class="price-row">
+        <span class="price-row-lbl">الخصم</span>
+        <span class="price-discount" id="summaryDiscount">—</span>
+      </div>
+      <div class="price-divider"></div>
+      <div class="price-total-row">
+        <span class="price-total-lbl">الإجمالي</span>
+        <div>
+          <span class="price-total-val" id="summaryPrice">—</span>
+          <span class="price-total-cur">ج.م</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-guarantee">
+      <span class="guarantee-icon">🛡️</span>
+      <div class="guarantee-txt">
+        <strong>ضمان استرداد ١٤ يوم</strong>
+        <span>غير راضية؟ نرجع لك فلوسك كاملة</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ═══════════════════════════════
+   PRODUCTS DATABASE
+═══════════════════════════════ */
+const PRODUCTS = {
+  '1': {
+    id:1, name:'Fit Queens — ساعة رملية',
+    meta:'برنامج تدريبي ١٢ أسبوع · جيم',
+    emoji:'⏳', type:'program',
+    priceEGP:399, priceOld:800, priceUSD:'8.00',
+    features:[
+      'برنامج تدريبي ١٢ أسبوع مفصّل','خطة غذائية مخصصة ١٠٠%',
+      'متابعة أسبوعية مع الكوتش','فيديوهات شرح التمارين',
+      'مجموعة واتساب للدعم',
+    ],
+    paymobLink:'https://accept.paymob.com/YOUR_LINK_1',
+  },
+  '2': {
+    id:2, name:'Fit Queens — جلوتس أكتر',
+    meta:'برنامج تدريبي ١٢ أسبوع · جيم',
+    emoji:'🍑', type:'program',
+    priceEGP:399, priceOld:800, priceUSD:'8.00',
+    features:[
+      'برنامج تدريبي ١٢ أسبوع مفصّل','خطة غذائية مخصصة ١٠٠%',
+      'متابعة أسبوعية مع الكوتش','فيديوهات شرح التمارين',
+      'دعم واتساب مباشر ٧/٧','تقرير تقدم شهري',
+    ],
+    paymobLink:'https://accept.paymob.com/YOUR_LINK_2',
+  },
+  '3': {
+    id:3, name:'Fit Queens — تناسق كامل',
+    meta:'برنامج تدريبي ١٢ أسبوع · جيم',
+    emoji:'✨', type:'program',
+    priceEGP:399, priceOld:800, priceUSD:'8.00',
+    features:[
+      'برنامج تدريبي ١٢ أسبوع مفصّل','خطة غذائية مخصصة ١٠٠%',
+      'متابعة أسبوعية مع الكوتش','فيديوهات شرح التمارين',
+      'مجموعة واتساب للدعم',
+    ],
+    paymobLink:'https://accept.paymob.com/YOUR_LINK_3',
+  },
+  '4': {
+    id:4, name:'كتاب الوصفات الصحية',
+    meta:'كتاب إلكتروني PDF · ٥٠+ وصفة',
+    emoji:'🥗', type:'book',
+    priceEGP:199, priceOld:500, priceUSD:'4.00',
+    features:[
+      '٥٠+ وصفة صحية ولذيذة','مناسبة لكل أهداف التحول',
+      'سهلة التحضير والتطبيق','PDF تفاعلي بجودة عالية',
+      'تحميل فوري بعد الدفع',
+    ],
+    paymobLink:'https://accept.paymob.com/YOUR_LINK_4',
+  },
+  '5': {
+    id:5, name:'كتاب السعرات الحرارية',
+    meta:'كتاب إلكتروني PDF · دليل شامل',
+    emoji:'🔥', type:'book',
+    priceEGP:199, priceOld:500, priceUSD:'4.00',
+    features:[
+      'دليل شامل لحساب السعرات','جداول غذائية كاملة',
+      'كيفية بناء خطتك بنفسك','PDF تفاعلي بجودة عالية',
+      'تحميل فوري بعد الدفع',
+    ],
+    paymobLink:'https://accept.paymob.com/YOUR_LINK_5',
+  },
+};
+
+/* ═══════════════════════════════
+   INIT — Read product from URL
+═══════════════════════════════ */
+const params = new URLSearchParams(window.location.search);
+const productId = params.get('product') || '1';
+const product = PRODUCTS[productId] || PRODUCTS['1'];
+
+// Fill summary
+document.getElementById('summaryEmoji').textContent  = product.emoji;
+document.getElementById('summaryTitle').textContent   = product.name;
+document.getElementById('summaryMeta').textContent    = product.meta;
+document.getElementById('summaryOriginal').textContent= product.priceOld + ' ج.م';
+document.getElementById('summaryPrice').textContent   = product.priceEGP;
+const discount = product.priceOld - product.priceEGP;
+const discountPct = Math.round(discount/product.priceOld*100);
+document.getElementById('summaryDiscount').textContent = `− ${discount} ج.م (${discountPct}% خصم)`;
+document.title = `شراء ${product.name} — JMMY FIT`;
+
+// Fill features
+document.getElementById('summaryFeatures').innerHTML =
+  product.features.map(f=>`
+    <div class="feat-item">
+      <div class="feat-check">✓</div>
+      <span>${f}</span>
+    </div>`).join('');
+
+/* ═══════════════════════════════
+   VALIDATION
+═══════════════════════════════ */
+function validateForm(){
+  const name  = (document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value).trim();
+  const email = document.getElementById('buyerEmail').value.trim();
+  if(!name || name.length < 3){
+    shakeField('firstName','يرجى إدخال اسمك الكامل'); return false;
+  }
+  if(!/\S+@\S+\.\S+/.test(email)){
+    shakeField('buyerEmail','يرجى إدخال بريد إلكتروني صحيح'); return false;
+  }
+  return true;
+}
+function shakeField(id, msg){
+  const el = document.getElementById(id);
+  el.style.borderColor = '#EF4444';
+  el.style.animation = 'shake .3s ease';
+  el.focus();
+  setTimeout(()=>{ el.style.borderColor=''; el.style.animation=''; }, 1500);
+  alert(msg);
+}
+document.head.insertAdjacentHTML('beforeend',`
+  <style>@keyframes shake{
+    0%,100%{transform:translateX(0)}
+    25%{transform:translateX(-6px)}
+    75%{transform:translateX(6px)}
+  }</style>`);
+
+/* ═══════════════════════════════
+   PAYPAL
+═══════════════════════════════ */
+window.addEventListener('load', ()=>{
+  if(typeof paypal === 'undefined'){
+    document.getElementById('paypal-button-container').innerHTML =
+      `<div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:6px;padding:14px 16px;font-size:12px;color:rgba(252,165,165,.8);text-align:center">
+        ⚠️ يرجى استبدال YOUR_CLIENT_ID بـ PayPal Client ID الحقيقي في كود الصفحة
+      </div>`;
+    return;
+  }
+  paypal.Buttons({
+    style:{
+      layout: 'vertical',
+      color:  'gold',
+      shape:  'rect',
+      label:  'pay',
+      height:  48,
+    },
+    onClick(_data, actions){
+      if(!validateForm()) return actions.reject();
+      return actions.resolve();
+    },
+    createOrder(_data, actions){
+      return actions.order.create({
+        purchase_units:[{
+          description: product.name,
+          amount:{
+            value: product.priceUSD,
+            currency_code: 'USD',
+          }
+        }],
+        application_context:{
+          shipping_preference: 'NO_SHIPPING',
+        }
+      });
+    },
+    onApprove(_data, actions){
+      return actions.order.capture().then(details=>{
+        const name = document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value;
+        const email = document.getElementById('buyerEmail').value;
+        showSuccess({
+          product: product.name,
+          name,
+          email,
+          amount: product.priceEGP + ' ج.م',
+          method: 'PayPal',
+          txId: details.id,
+        });
+      });
+    },
+    onError(err){
+      console.error('PayPal error:', err);
+      alert('حدث خطأ في الدفع. يرجى المحاولة مرة أخرى.');
+    },
+    onCancel(){
+      console.log('Payment cancelled');
+    }
+  }).render('#paypal-button-container');
+});
+
+/* ═══════════════════════════════
+   PAYMOB
+═══════════════════════════════ */
+function handlePayMob(){
+  if(!validateForm()) return;
+  window.open(product.paymobLink, '_blank');
+}
+
+/* ═══════════════════════════════
+   SUCCESS
+═══════════════════════════════ */
+function showSuccess({product:pName, name, email, amount, method, txId}){
+  document.getElementById('successProduct').textContent = pName;
+  document.getElementById('successName').textContent    = name;
+  document.getElementById('successEmail').textContent   = email;
+  document.getElementById('successAmount').textContent  = amount + ` (${method})`;
+
+  // Confetti
+  const container = document.getElementById('confetti');
+  const colors = ['#C9A84C','#F2D060','#22C55E','#3B82F6','#EC4899'];
+  for(let i=0;i<30;i++){
+    const dot = document.createElement('div');
+    dot.className = 'confetti-piece';
+    dot.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${-10 + Math.random()*10}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${1.5+Math.random()*2}s;
+      animation-delay:${Math.random()*1}s;
+      width:${4+Math.random()*6}px;height:${4+Math.random()*6}px;
+    `;
+    container.appendChild(dot);
+  }
+
+  document.getElementById('successScreen').classList.add('show');
+  document.body.style.overflow = 'hidden';
+
+  // Save order to localStorage
+  const orders = JSON.parse(localStorage.getItem('jf_orders')||'[]');
+  orders.push({
+    product: pName, name, email, amount, method, txId,
+    date: new Date().toISOString().split('T')[0],
+    time: new Date().toLocaleTimeString('ar'),
+  });
+  localStorage.setItem('jf_orders', JSON.stringify(orders));
+}
+</script>
+</body>
+</html>
